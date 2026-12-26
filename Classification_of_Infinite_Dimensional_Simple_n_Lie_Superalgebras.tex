@@ -1,0 +1,1774 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\XeTeXversion\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,latexsym}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{mathrsfs}
+\usepackage{url}
+\oddsidemargin=0.3in
+\evensidemargin=0.3in
+\topmargin=-0.2in
+\textwidth=15.6cm
+\textheight=23cm
+\usepackage{hyperref}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{classthm}{Theorem A}
+\newtheorem*{mainthm}{Theorem C}
+\newtheorem*{completionthm}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Cent}{Cent}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Fin}{Fin}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rad}{rad}
+\DeclareMathOperator{\Frac}{Frac}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\LL}{\mathfrak l}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\MM}{\mathscr M}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\whM}{\widehat M}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\oone}{\bar 1}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\df}{\mathrm d}
+\newcommand{\SpanF}{\operatorname{span}_F}
+\newcommand{\ol}{\overline}
+\DeclareMathOperator{\Div}{div}
+\renewcommand{\refname}{\sc References}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{hidelinks,pdftitle={Classification of infinite-dimensional simple n-Lie (super)algebras},
+  pdfauthor={Zeyu Hao and Liangyun Chen}}
+
+\begin{document}
+
+\title[Infinite-dimensional simple $n$-Lie (super)algebras]{Classification of infinite-dimensional simple $n$-Lie (super)algebras}
+
+\author{Zeyu Hao}
+\address{(Hao) School of Mathematics and Statistics \\Northeast Normal University\\Changchun, Jilin, 130024\\P.R. China}
+\email{haozeyu@nenu.edu.cn}
+
+\author{Liangyun Chen*}
+\address{(Chen) School of Mathematics and Statistics \\Northeast Normal University\\Changchun, Jilin, 130024\\P.R. China}
+\email{chenly640@nenu.edu.cn}
+
+\begin{abstract}
+We classify the infinite-dimensional simple $n$-Lie superalgebras over an algebraically closed field $F$ of characteristic zero for $n\geq3$. By our earlier vanishing theorem for the odd part, it suffices to consider ordinary $n$-Lie algebras. Those of finite dimension over their centroid are obtained by restriction of scalars from forms of the vector product algebra. The remaining algebras are described by three classes of finitely generated projective modules over differentially simple commutative domains. In the Jacobian case the data include a flat connection. We recover the data from the bracket and determine when two sets of data give isomorphic algebras. We also prove the embedding conjecture of Camacho, Cao, Omirov and Tan and give an isomorphism criterion for a family of monomial $n$-Lie algebras.
+
+\textit{Key words: $n$-Lie superalgebra, centroid, linearly compact algebra, Jacobian bracket, flat connection}
+
+\textit{MSC2020: 17A42, 17A70, 17B65, 17B70}
+
+\thanks{*Corresponding author.}
+\thanks{This work is supported by the National Natural Science Foundation of China (No. 12271085).}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Filippov~\cite{Filippov} introduced $n$-Lie algebras as a generalization of Lie algebras in which multiplication by $n-1$ fixed elements is a derivation of the alternating $n$-ary bracket. Throughout this paper $F$ is an algebraically closed field of characteristic zero, $n\geq3$ and $m=n-1$. Unless otherwise specified, all isomorphisms are over $F$.
+
+By the finite-dimensional classification~\cite{Ling}, the only finite-dimensional simple $n$-Lie algebra over $F$, up to isomorphism, is the vector product algebra $O^n$ of dimension $n+1$. Cantarini and Kac~\cite[Theorem~0.1]{CK} classified the simple linearly compact $n$-Lie superalgebras. In addition to $O^n$, their list contains three infinite-dimensional algebras $S^n$, $W^n$ and $\SW^n$. All the algebras in the list have zero odd part.
+
+In Appendix~A of~\cite{CK}, Cantarini and Kac considered three constructions in which the algebra of coefficients and its derivations are allowed to vary. They asked whether there are other infinite-dimensional simple $n$-Lie superalgebras and, in particular, whether the odd part can be nonzero. In~\cite[Theorem~A]{HC} we answered the second question in the negative. For the first question, Cao, Omirov and Tan~\cite{COT} proved that Pozhidaev's algebra $P(H,t)$ over $\C$~\cite{Poz} is not isomorphic to a simple algebra on the full space of any of the three constructions. They realized it as a central quotient of the derived algebra of a Jacobian algebra.
+
+In this paper we consider the classification up to isomorphism without imposing a topology on the algebra. The distinction between dimension over $F$ and dimension over the centroid is essential. For example, the vector product algebra over $F(t)$, regarded as an algebra over $F$, is infinite-dimensional and simple. For the other three types, one must also consider projective modules which need not admit a global basis.
+
+We describe the parameters of the classification. For a finitely generated projective module $N$ of constant rank $r$, put $\det N=\bigwedge^r N$. A \emph{differential pair} $(B,\DD)$ consists of a unital commutative $F$-domain $B$ and a finitely generated projective $B$-submodule $\DD$ of $\Der_F B$ closed under commutators. We require that $B$ have no nonzero proper $\DD$-stable ideal. The rank of the pair is the rank of $\DD$. An invertible $B$-module is a finitely generated projective module of rank one. Tensor products and exterior powers of these modules are taken over $B$. A connection along $\DD$ on a $B$-module $M$ is an $F$-bilinear map $(X,v)\mapsto\nabla_Xv$, linear over $B$ in $X$, such that
+\[
+ \nabla_X(bv)=X(b)v+b\nabla_Xv .
+\]
+It is flat if $[\nabla_X,\nabla_Y]=\nabla_{[X,Y]}$.
+
+\begin{classthm}[Classification]
+Every infinite-dimensional simple $n$-Lie superalgebra over $F$ is purely even. The isomorphism classes of these algebras are in bijection with the equivalence classes of the following four types of data.
+\begin{enumerate}
+\item[\textup{($O$)}] A field extension $C/F$ with $[C:F]=\infty$ and a nonsingular symmetric matrix $G\in\mathrm{GL}_{n+1}(C)$.
+\item[\textup{($W$)}] A differential pair $(B,\DD)$ of rank $m$, an invertible $B$-module $M$ and an isomorphism $\alpha:M^{\otimes m}\longrightarrow\det\DD$.
+\item[\textup{($\SW$)}] A differential pair $(B,\DD)$ of rank one, a finitely generated projective $B$-module $M$ of rank $m$ and an isomorphism $\alpha:\det M\longrightarrow\DD$.
+\item[\textup{($S$)}] A differential pair $(B,\DD)$ of rank $n$, an invertible $B$-module $M$, an isomorphism $\alpha:M^{\otimes m}\longrightarrow\det\DD$ and a flat connection $\nabla$ on $M$ along $\DD$.
+\end{enumerate}
+Every set of these data gives an infinite-dimensional simple algebra by the formulas in Section~\ref{sec:data}. In type $O$ the dimension over the centroid is $n+1$. In the other three types it is infinite.
+\end{classthm}
+
+Two sets of data of type $O$ are equivalent if there are an $F$-isomorphism $\sigma:C\to C'$ and a matrix $T\in\mathrm{GL}_{n+1}(C')$ such that
+\begin{equation}\label{eq:Oequiv}
+ G'=(\det T)^{-1}T\sigma(G)T^{\mathsf t}.
+\end{equation}
+For two sets of data of the same differential type we require an $F$-algebra isomorphism $\sigma:B\to B'$ such that $\sigma_*\DD=\DD'$, where $\sigma_*X=\sigma X\sigma^{-1}$, and a $\sigma$-semilinear bijection $\psi:M\to M'$ satisfying
+\begin{equation}\label{eq:equiv}
+ \begin{aligned}
+ \alpha'\psi^{\otimes m}&=(\det\sigma_*)\alpha &&\text{in types }W,S,\\
+ \alpha'(\textstyle\bigwedge^m\psi)&=\sigma_*\alpha &&\text{in type }\SW,\\
+ \psi\nabla_X&=\nabla'_{\sigma_*X}\psi &&\text{in type }S .
+ \end{aligned}
+\end{equation}
+Here $\det\sigma_*$ denotes the map induced on the top exterior powers. These conditions only involve the coefficient rings, their derivations and the indicated modules and tensors. In particular, the parameters do not require a prior choice of a simple subalgebra of a formal power series algebra.
+
+The first step in passing from an abstract simple algebra to these data is the following completion theorem. We write $\Cent_F(L)$ for the centroid of $L$.
+
+\begin{completionthm}[Completion]
+Let $L$ be a simple $n$-Lie algebra over $F$ and let $C=\Cent_F(L)$. There exists an algebraically closed extension $E$ of $C$ such that $E\otimes_C L$ embeds as a dense $E$-subalgebra of a simple linearly compact $n$-Lie algebra. This completion has no nonzero proper ideals, whether closed or not.
+\end{completionthm}
+
+Theorem~B allows us to apply the classification in~\cite{CK}. We then have to determine which data can be recovered from a dense subalgebra. In types $W$ and $\SW$, the $1/n$-derivations recover the coefficient ring. In type $S$, these operators give only the centroid. Instead we recover the space spanned by symmetric products of differentials from relations among inner derivations. Its ring of scalar multipliers gives $B$. This also allows us to recover the connection when some nonzero Jacobians represent zero in the central quotient.
+
+Theorem~B has a second consequence. For an extension $E/F$, put
+\[
+ S_n(E)=E[[t_1,\ldots,t_n]],\quad \JJ_n(E)=S_n(E)/E1,\quad
+ \Jac_t(f_1,\ldots,f_n)=\det(\partial_{t_i}f_j)_{i,j=1}^n .
+\]
+Both spaces carry the Jacobian bracket. For an algebra $S$ write $S'$ for the span of its bracket values and $Z(S)$ for its center. Camacho, Cao, Omirov and Tan~\cite[p.~3]{CCOT} conjectured that every infinite-dimensional simple $n$-Lie algebra over $F$ embeds into $S'/(S'\cap Z(S))$ for some Cantarini--Kac algebra $S$ of type $S$. We prove the following more precise assertion.
+
+\begin{mainthm}[Embedding]
+Let $L$ be a simple $n$-Lie algebra over $F$. There exist an algebraically closed extension field $E$ of $F$ and an $F$-linear embedding of $n$-Lie algebras
+\[
+ L\lhook\joinrel\longrightarrow\JJ_n(E).
+\]
+If $\dim_F L<|F|$, one can take $E=F$.
+\end{mainthm}
+
+In particular, every countably infinite-dimensional simple complex $n$-Lie algebra embeds into $\C[[t_1,\ldots,t_n]]/\C1$. The image in Theorem~C need not be dense. The density in Theorem~B concerns the model attached to $L$ before it is embedded into $\JJ_n(E)$.
+
+We outline the proof. After a scalar extension from the centroid we filter the associative algebra generated by the inner derivations by the length of products. In Sections~\ref{sec:sandwich} and~\ref{sec:length}, we prove that this filtration does not stabilize in infinite dimension. The fundamental identity gives the Pl\"ucker relations in the associated graded algebra. In Section~\ref{sec:form} we use these relations to construct a nonzero functional whose translates by the inner derivations span a finite-dimensional space. This gives Theorem~B in Section~\ref{sec:completion}. Section~\ref{sec:models} identifies the formal models and proves Theorem~C. Sections~\ref{sec:data} and~\ref{sec:operators} give the global constructions and the operator lemmas. We recover the data in Sections~\ref{sec:wronskian}--\ref{sec:jacobian} and finish the proof of Theorem~A in Section~\ref{sec:iso}. The last section treats monomial algebras and the constructions of~\cite[Appendix~A]{CK}.
+
+\section{Reduction to the even case and inner derivations}\label{sec:prelim}
+
+\begin{defn}
+An \emph{$n$-Lie superalgebra} is a vector superspace $L=L_{\bar0}\oplus L_{\bar1}$ with an even $n$-linear bracket. Interchanging adjacent homogeneous entries $x,y$ multiplies the bracket by $-(-1)^{|x||y|}$. For homogeneous $x_i,y_j$, put $X=(x_1,\ldots,x_m)$, $|X|=\sum_i|x_i|$ and $D(X)z=[x_1,\ldots,x_m,z]$. We require
+\[
+ D(X)[y_1,\ldots,y_n]
+ =\sum_{i=1}^n(-1)^{|X|(|y_1|+\cdots+|y_{i-1}|)}
+       [y_1,\ldots,D(X)y_i,\ldots,y_n].
+\]
+An ideal is a graded subspace $I$ satisfying $[I,L,\ldots,L]\subseteq I$. We call $L$ \emph{simple} if its bracket is nonzero and its only ideals are $0$ and $L$.
+\end{defn}
+
+\begin{thm}[{\cite[Theorem~A]{HC}}]\label{thm:odd}
+Let $L$ be a simple $n$-Lie superalgebra over a field of characteristic zero. If $n\geq3$, then $L_{\bar1}=0$.
+\end{thm}
+
+Thus every subspace of a simple $L$ is graded, and simplicity is exactly simplicity of the ordinary $n$-Lie algebra. Conversely, any simple $n$-Lie algebra with the trivial grading is simple in the above sense. Every isomorphism between two such algebras preserves the grading. This proves the reduction in Theorem~A, including the assertion about isomorphisms. We will also use an auxiliary $n$-Lie superalgebra in Section~\ref{sec:sandwich}. It need not be simple.
+
+Unless otherwise specified, the intermediate results hold over a field $K$ of characteristic zero. For a list $Y=(y_1,\ldots,y_r)$, let $Y_{\widehat i}$ denote the list obtained by deleting $y_i$. We write $[Y]=[y_1,\ldots,y_n]$ when $r=n$. In an ordinary $n$-Lie algebra $M$ the fundamental identity reads
+\begin{equation}\label{eq:fi}
+ D(X)[y_1,\ldots,y_n]=\sum_{i=1}^n[y_1,\ldots,D(X)y_i,\ldots,y_n].
+\end{equation}
+
+The operators $D(X)$ span the Lie algebra $\g=\Inn(M)$ of inner derivations. For $T\in\g$, we have
+\begin{equation}\label{eq:comm}
+ [T,D(X)]=D(T\cdot X):=\sum_{i=1}^m D(x_1,\ldots,Tx_i,\ldots,x_m).
+\end{equation}
+We shall also use the following consequence of~\eqref{eq:fi}. For $P\in M^{m-1}$ and $Y\in M^n$,
+\begin{equation}\label{eq:quadratic}
+ D(P,[Y])=\sum_{i=1}^n(-1)^{n-i}D(Y_{\widehat i})D(P,y_i).
+\end{equation}
+Indeed, applying the left-hand side to $z$ gives $-D(P,z)[Y]$. Expanding by~\eqref{eq:fi} yields~\eqref{eq:quadratic}.
+
+Let $\A$ be the unital associative subalgebra of $\End_K(M)$ generated by $\g$. Denote by $\A_j$ the linear span of products of at most $j$ elements of $\g$, including the empty product, and put $\A_{-1}=0$. Thus
+\[
+ \A_0=K\id,\qquad \A=\bigcup_{j\geq 0}\A_j,\qquad
+ [\g,\A_j]\subseteq\A_j.
+\]
+The algebraic dual $M^*$ is a right $\A$-module under $(fT)(x)=f(Tx)$. We call an operator algebra on $M$ \emph{dense} if, on each finite-dimensional subspace of $M$, it realizes the restriction of every linear endomorphism of $M$.
+
+\begin{lem}\label{lem:density}
+Let $L$ be a simple $n$-Lie algebra over $F$. Then $C=\Cent_F(L)$ is a field and the bracket of $L$ is $C$-multilinear. For every field extension $K/C$, the algebra $M=K\otimes_C L$ is central simple over $K$ and $\A$ is dense in $\End_K(M)$.
+\end{lem}
+
+\begin{proof}
+Simplicity implies that $L$ is perfect and irreducible as a module over $\Inn(L)$. Its centroid is the commutant of $\Inn(L)$ in $\End_F(L)$ and hence is a division ring. By alternation, a centroid element acting on a bracket can be moved to any one of its entries. Moving two such elements to different entries shows that they commute on all brackets. Since brackets span $L$, the centroid is a field and $L$ is an $n$-Lie algebra over $C$.
+
+By the Jacobson density theorem~\cite{Jacobson}, the unital associative algebra generated by the inner derivations of $L$ over $F$ can prescribe arbitrary images on finitely many $C$-linearly independent vectors. Each finite-dimensional $K$-subspace of $M$ is contained in the $K$-span of finitely many members of a $C$-basis of $L$. On these basis vectors we can prescribe images in $M$ by taking $K$-linear combinations of the extended operators. This proves density. In particular $M$ is simple, and the commutant of $\A$ consists of the scalars.
+\end{proof}
+
+\begin{lem}\label{lem:finite}
+For every simple $n$-Lie algebra $M$ there exists a finite subset $B_0\subset M$ such that
+\[
+ M=\sum_{b\in B_0}\g b.
+\]
+\end{lem}
+
+\begin{proof}
+Fix $0\ne x\in M$ and put $U_j=\A_jx$. Since $\A x=M$ and $M$ is perfect, $x$ is a sum of brackets with all entries in some $U_d$. Apply at most $j$ inner derivations to these brackets. In each summand one entry is acted on by at most $\lfloor j/n\rfloor$ derivations. The other entries define, up to sign, an inner derivation. Hence
+\[
+ U_j\subseteq U_{d+\lfloor j/n\rfloor+1}.
+\]
+The index on the right is smaller than $j$ for $j>2(d+1)$. Consequently $M=U_{2(d+1)}$.
+
+For each $b\in M$, write $b$ as a finite sum of brackets and let $B_b$ consist of their entries. Since $n\geq 3$, applying two derivations to such a bracket leaves at least one original entry unchanged in each summand. It follows that $\g^2 b\subseteq\sum_{a\in B_b}\g a$, where products of spaces denote linear spans. Now $U_0$ is contained in a finite sum of spaces $\g a$ by perfectness. The equality $U_{j+1}=U_j+\g U_j$ and the preceding inclusion give the assertion by induction.
+\end{proof}
+
+We shall frequently use the subspace
+\[
+ M^\circ=\{f\in M^*\mid \dim_K f\g<\infty\}.
+\]
+For $f\in M^\circ$, the alternating form $(x_1,\ldots,x_n)\mapsto f([x_1,\ldots,x_n])$ factors in every variable through the finite-dimensional space $M/(f\g)^\perp$. Conversely, such a factorization through a finite-dimensional quotient implies that $f\in M^\circ$.
+
+\begin{lem}\label{lem:dual}
+The space $M^\circ$ is a right $\A$-submodule of $M^*$, and $f\A_j$ is finite-dimensional for every $f\in M^\circ$ and $j\geq 0$. If $M$ is infinite-dimensional and simple and $\A=\A_s$ for some $s$, then $M^\circ=0$.
+\end{lem}
+
+\begin{proof}
+For $X\in\g$, we have $(fX)\g\subseteq(f\g)X+f\g$. The first two assertions follow from this inclusion and $f\A_{j+1}=f\A_j+(f\A_j)\g$. If $\A=\A_s$ and $0\ne f\in M^\circ$, then $f\A$ is a nonzero finite-dimensional module. Its annihilator in $M$ is a proper ideal and hence zero. Thus $M$ embeds in $(f\A)^*$, a contradiction.
+\end{proof}
+
+\section{Inner derivations with exterior coefficients}\label{sec:sandwich}
+
+We need a bound on products of inner derivations, uniform in the number of exterior coefficients used in their arguments. For this purpose we use a second result of~\cite{HC}. We recall that an associative algebra is \emph{locally nilpotent} if each of its finitely generated subalgebras is nilpotent.
+
+\begin{thm}[{\cite[Theorem~B]{HC}}]\label{thm:HCnil}
+Let $N=N_{\bar0}\oplus N_{\bar1}$ be any $n$-Lie superalgebra over a field of characteristic zero, where $n\geq3$. The associative subalgebra of $\End(N)$ generated, without adjoining the identity, by the inner derivations with at least two odd arguments and all other arguments homogeneous is locally nilpotent.
+\end{thm}
+
+We apply this theorem to a space of formal sums. Let $M$ be an ordinary $n$-Lie algebra over $K$.
+
+Fix a totally ordered index set $\Omega$. For each finite $I\subseteq\Omega$, let $\xi_I$ be the ordered product of the exterior generators with indices in $I$, with $\xi_\varnothing=1$. We use the spaces
+\[
+ \Lambda=\prod_{I\subseteq\Omega,\ |I|<\infty}K\xi_I,\qquad
+ \MM=\prod_{I\subseteq\Omega,\ |I|<\infty}\xi_I M .
+\]
+Products in $\Lambda$ are defined by the exterior multiplication rule. Each coefficient involves only finitely many decompositions of its index set. The parity of $\xi_I$ is $|I|$ modulo two. Extend the bracket to $\MM$ by
+\[
+ [\alpha_1 x_1,\ldots,\alpha_n x_n]=\alpha_1\cdots\alpha_n[x_1,\ldots,x_n]
+ \qquad(\alpha_i\in\Lambda,\ x_i\in M)
+\]
+and by computing each coefficient separately. We keep the notation $D$ for the resulting operators on $\MM$. All identities can be checked after setting all but finitely many exterior generators equal to zero.
+
+We verify that $\MM$ is an $n$-Lie superalgebra over $K$. The bracket is even. In the fundamental identity for homogeneous monomials $x_i=\alpha_i a_i$ and $y_j=\beta_j b_j$, moving the block $\alpha_1\cdots\alpha_m$ past $\beta_1\cdots\beta_{j-1}$ in the $j$th term contributes
+\[
+ (-1)^{(\sum_i|\alpha_i|)(\sum_{l<j}|\beta_l|)}.
+\]
+This is precisely the sign in the super identity. After collecting coefficients it reduces to~\eqref{eq:fi}. Projection to each finite set of exterior generators proves the identity for the formal sums. Similarly, interchanging homogeneous entries $u,v$ in the bracket gives the factor $-(-1)^{|u||v|}$. Formula~\eqref{eq:comm} holds for a constant $T\in\g$ and arbitrary entries in $\MM$. For homogeneous entries, formula~\eqref{eq:quadratic} gives the inclusion
+\begin{equation}\label{eq:exteriorquad}
+ D(P,[Y])\in\sum_{i=1}^n K D(Y_{\widehat i})D(P,y_i).
+\end{equation}
+Indeed, collecting the exterior coefficients in the original order introduces only the sign of the permutation of the odd coefficients. The order of the two operators in each term is unchanged.
+
+\begin{prop}\label{prop:local}
+Let $V=\MM_{\oone}$ be the odd part of $\MM$. The nonunital associative algebra on $\MM$ generated by the operators
+\begin{equation}\label{eq:families}
+ D(A,u,v),\qquad D(u_1,\ldots,u_m),
+ \qquad A\in M^{n-3},\quad u,v,u_1,\ldots,u_m\in V
+\end{equation}
+is locally nilpotent. Thus, for each finite set of these operators, all sufficiently long products of members of the set are zero.
+\end{prop}
+
+\begin{proof}
+Regard $M$ as the subspace of constant vectors in $\MM_{\bar0}$. Each operator in the first family has two odd arguments, and each in the second has $m=n-1\geq2$ odd arguments. Their union is contained in the algebra of Theorem~\ref{thm:HCnil}, applied to $N=\MM$. Hence the algebra that they generate is locally nilpotent.
+\end{proof}
+
+\begin{rem}\label{rem:uniform}
+It is important here to apply Theorem~\ref{thm:HCnil} to the whole space of formal sums. For example, let $u_i=\sum_{\lambda}\xi_{i,\lambda}a_{i,\lambda}$, $1\leq i\leq r$, with distinct generators and with arbitrarily many coefficients. For the finite set of all $D(u_{i_1},\ldots,u_{i_m})$ the proposition gives one bound on the length of a nonzero product. The same bound holds after any projection to finitely many generators, since projections preserve the bracket and are onto. Local nilpotence for each finite projection separately would not supply this conclusion. We use both families in~\eqref{eq:families} in the next section.
+\end{rem}
+
+\section{The length of products of inner derivations}\label{sec:length}
+
+Throughout this section $M$ is an infinite-dimensional central simple $n$-Lie algebra over $K$. Thus $\A$ is dense in $\End_K(M)$. We first study what the existence of a finite-rank operator in $\A$ implies for the dual module. We denote the space of finite-rank endomorphisms of $M$ by $\Fin(M)$.
+
+\begin{lem}\label{lem:twoform}
+Suppose that $x\otimes w\in\A$ for some $0\ne x\in M$ and $w\in M^*$, where $(x\otimes w)y=w(y)x$. For each $A\in M^{n-3}$ and $y\in M$, the alternating bilinear form
+\[
+ \omega(a,b)=w([A,a,b,y])
+\]
+has finite rank.
+\end{lem}
+
+\begin{proof}
+Suppose that $\omega$ has infinite rank. By successively choosing nondegenerate planes orthogonal to all those already chosen, we obtain $a_i,b_i\in M$ for $i\geq 1$ such that
+\[
+ \omega(a_i,b_j)=\delta_{ij},\qquad
+ \omega(a_i,a_j)=\omega(b_i,b_j)=0.
+\]
+Use the exterior algebra of Section~\ref{sec:sandwich} with $\Omega=\mathbb N$ and put
+\[
+ \theta=\sum_{i\geq1}(\xi_{2i-1}a_i+\xi_{2i}b_i),\qquad
+ c=2\sum_{i\geq1}\xi_{2i-1}\xi_{2i}.
+\]
+The coefficient of $\xi_1\cdots\xi_{2d}$ in $c^d$ is $2^d d!$. Thus $c$ is even and is not nilpotent. Acting on coefficients by the constant operator $x\otimes w$, we get
+\begin{equation}\label{eq:cx}
+ (x\otimes w)D(A,\theta,\theta)y=cx .
+\end{equation}
+
+Let $\q$ be the $K$-span of all operators $D(A',u,v)$ in the first family of~\eqref{eq:families}, and let $\B$ be the associative algebra they generate without identity. Formula~\eqref{eq:comm} gives $[\g,\q]\subseteq\q$, so the span $\q M$ of their values on constant vectors is $\A$-invariant. It follows from~\eqref{eq:cx} and $\A x=M$ that $cM\subseteq\q M$.
+
+Choose $B_0$ as in Lemma~\ref{lem:finite}. For each $b\in B_0$ write $cb$ as a finite sum of terms $Q_i e_i$ with $Q_i\in\q$ and $e_i\in M$. Number all terms in these expressions from $1$ to $h$, and put $S=\{e_1,\ldots,e_h\}$. For $X\in\g$ we have
+\[
+ XQ_i e_i=[X,Q_i]e_i+Q_i Xe_i.
+\]
+Since $M=\sum_{b\in B_0}\g b$, this implies
+\[
+ cM\subseteq\B S+\sum_{i=1}^h Q_i M.
+\]
+Multiplication by $c$ commutes with all $Q_i$, and $c\q\subseteq\q$ because $cD(A',u,v)=D(A',cu,v)$. Thus $c\B\subseteq\B$ and induction gives
+\[
+ c^d M\subseteq\B S+
+ \sum_{i_1,\ldots,i_d=1}^h Q_{i_1}\cdots Q_{i_d}M .
+\]
+By Proposition~\ref{prop:local}, the last sum is zero for some $d$. Writing $\mathbf e=(e_1,\ldots,e_h)^{\top}$, we have $c^d\mathbf e=T\mathbf e$ for a matrix $T$ with entries in $\B$. These finitely many entries generate a nilpotent algebra, again by Proposition~\ref{prop:local}. Hence $T^k=0$ for some $k$ and $c^{dk}\mathbf e=0$. At least one $e_i$ is a nonzero constant vector, which is impossible.
+\end{proof}
+
+The preceding lemma concerns two free entries of a bracket. The next argument allows us to vary all its entries.
+
+\begin{prop}\label{prop:fin}
+If $\A=\A_s$ for some $s$, then $\A\cap\Fin(M)=0$.
+\end{prop}
+
+\begin{proof}
+If $\A$ contains a nonzero finite-rank operator, density allows us to multiply it on the left by an element of $\A$ to obtain an operator $0\ne x\otimes f\in\A$ of rank one. Put $W=f\A$. Then $y\otimes w\in\A$ for all $y\in M$ and $w\in W$, since $\A x=M$. The right module $W$ is simple. Indeed, for $0\ne w\in W$ choose $y$ with $w(y)=1$. Then $w(y\otimes f)=f$. Also $W$ separates the points of $M$, since $W^\perp$ is a proper ideal.
+
+We prove by induction on $k$, $1\leq k\leq m$, that
+\begin{equation}\label{eq:transfer}
+ \dim_K\Span\{wD(C,x_1,\ldots,x_k)\mid x_1,\ldots,x_k\in M\}<\infty
+\end{equation}
+for every $w\in W$ and each fixed list $C$ of length $m-k$. For $k=1$, this is Lemma~\ref{lem:twoform} after permuting the entries of the bracket.
+
+Let $k\geq2$ and suppose the assertion holds for $k-1$. Write $G(\mathbf x)=D(C,x_1,\ldots,x_k)$. For two multilinear maps $M^k\to W$, write $\equiv$ if the image of their difference spans a finite-dimensional subspace. For $X\in\g$, denote by $\mathbf x^{(i,X)}$ the list with $x_i$ replaced by $Xx_i$. We claim that
+\begin{equation}\label{eq:move}
+ wG(\mathbf x^{(i,X)})\equiv wXG(\mathbf x).
+\end{equation}
+By alternation and linearity, we may assume $i=k$ and $X=D(Y)$, where $Y=(y_1,\ldots,y_m)$. Apply~\eqref{eq:quadratic} to $(Y,x_k)$ with $P=(C,x_1,\ldots,x_{k-1})$. The term obtained by deleting $x_k$ is $wXG(\mathbf x)$. The remaining terms are, up to signs,
+\[
+ wD(Y_{\widehat j},x_k)D(C,x_1,\ldots,x_{k-1},y_j)
+ \qquad(1\leq j\leq m).
+\]
+The first factor $wD(Y_{\widehat j},x_k)$ ranges over a finite-dimensional subspace of $W$ by the case $k=1$. Apply the induction hypothesis to each member of a basis of this subspace, with $y_j$ fixed. This proves~\eqref{eq:move}.
+
+Substitution of a fixed linear operator in any entry preserves $\equiv$. Substituting $X$ and $Y$ in two distinct entries and applying~\eqref{eq:move} in both orders, we obtain
+\[
+ w[X,Y]G(\mathbf x)\equiv 0\qquad(X,Y\in\g).
+\]
+The space $W[\g,\g]$ is a right $\A$-submodule, since $[\g,\g]$ is a Lie ideal. It is nonzero because $W$ separates points and $\g$ is nonabelian. Indeed, an abelian $\g$ would be contained in its own commutant $K\id$. Hence $W[\g,\g]=W$ and~\eqref{eq:transfer} follows. Taking $k=m$ gives $W\subseteq M^\circ$, contrary to Lemma~\ref{lem:dual}.
+\end{proof}
+
+\begin{thm}\label{thm:length}
+Let $M$ be an infinite-dimensional central simple $n$-Lie algebra over a field $K$ of characteristic zero. Then $\A_s\ne\A$ for every $s\geq0$.
+\end{thm}
+
+\begin{proof}
+Suppose that $\A_s=\A$. We shall use the second family in~\eqref{eq:families} to obtain a multilinear identity and then apply Proposition~\ref{prop:fin} to its coefficients.
+
+\smallskip
+\noindent\textit{Step 1.}
+Consider the complete $n$-ary tree of depth $s+1$, where leaves have depth zero and a vertex of depth $d$ has $n$ children of depth $d-1$. Each internal vertex represents the bracket of its children in their given order. Let $r=n^{s+1}$. At the $r$ leaves put the elements
+\[
+ \theta_i=\sum_{(a,k)\in M\times\mathbb N}\xi_{i,a,k}\,a
+ \qquad(1\leq i\leq r)
+\]
+of $\MM_{\oone}$, with a separate set of exterior generators for each leaf. The index $k$ allows arbitrarily many copies of each vector. Denote the value at the root by $v$.
+
+By Proposition~\ref{prop:local}, there is a longest nonzero product $P$, possibly empty, of operators from the finite set
+\[
+ \{D(\theta_{i_1},\ldots,\theta_{i_m})\mid 1\leq i_1,\ldots,i_m\leq r\}.
+\]
+In particular,
+\begin{equation}\label{eq:maximal}
+ P\ne 0,\qquad PD(\theta_{i_1},\ldots,\theta_{i_m})=0
+ \quad\text{for all }i_1,\ldots,i_m.
+\end{equation}
+We fix this product, including the order and indices of all its factors. Its coefficients are endomorphisms of $M$ multiplying the exterior coefficients of the argument from the left. Consequently $P$ is nonzero on some constant vector. A nonzero coefficient of this value uses only finitely many exterior generators.
+
+\smallskip
+\noindent\textit{Step 2.}
+Let $u$ be the value at a vertex of depth $d\geq1$ and let $T$ be a product of $j<d$ constant inner derivations. We claim that
+\begin{equation}\label{eq:depth}
+ PD(Tu,b_1,\ldots,b_{m-1})=0,\qquad P(Tu)=0
+\end{equation}
+for all homogeneous $b_i\in\MM$. At depth one, $T=\id$ and $u$ is a bracket of leaves. The first equality follows from~\eqref{eq:exteriorquad} and~\eqref{eq:maximal}, and the second follows by using the first $m$ leaves of this bracket to form an inner derivation.
+
+Suppose $d\geq2$ and write $u=[u_1,\ldots,u_n]$. By the derivation rule, $Tu$ is a sum of terms $[a_1,\ldots,a_n]$ with
+\[
+ a_i=T_i u_i,\qquad j_1+\cdots+j_n=j\leq d-1,
+\]
+where $j_i$ is the length of $T_i$. Among any $m$ indices there is one with $j_i\leq d-2$, since $m\geq2$. Thus $P$ annihilates on the left each $D(a_1,\ldots,\widehat a_i,\ldots,a_n)$ by the induction hypothesis. This gives both equalities in~\eqref{eq:depth}, using~\eqref{eq:exteriorquad} for the first one. The other arguments in~\eqref{eq:depth} were allowed to have either parity, so the argument also applies when $n$ is even.
+
+At the root we conclude that
+\begin{equation}\label{eq:root}
+ P(Tv)=0\qquad (T\in\A_s=\A).
+\end{equation}
+
+\smallskip
+\noindent\textit{Step 3.}
+Identity~\eqref{eq:root} holds after every finite substitution $\theta_i=\sum_\lambda \xi_{i,\lambda} a_{i,\lambda}$ with distinct exterior generators and arbitrary vector coefficients. Indeed, select the required copies in the original sums, set the other generators equal to zero and rename the selected ones. For any such substitution the coefficients of $v$ span a finite-dimensional space. By density we can therefore use any $T\in\End_K(M)$ in~\eqref{eq:root}.
+
+Take $T=x\otimes f$ with $x\in M$, $f\in M^*$. Label the finitely many exterior generators by a single index $\lambda$ and regard their vector coefficients $a_\lambda$ as independent variables. Let $P_I$ and $v_J$ denote the coefficients of $\xi_I$ and $\xi_J$ in $P$ and $v$, respectively. Equating coefficients in~\eqref{eq:root}, we get
+\begin{equation}\label{eq:separate}
+ \sum_{I\sqcup J=H}\epsilon(I,J)
+ P_I((a_\lambda)_{\lambda\in I})x\,
+ f\bigl(v_J((a_\lambda)_{\lambda\in J})\bigr)=0
+\end{equation}
+for each $H$, where $\epsilon(I,J)$ is the exterior sign. Each summand is multilinear in the variables indexed by $H$.
+
+Fix $\lambda\in H$ and vary $a_\lambda$ alone. The sum over $\lambda\in I$, viewed as a linear map $M\to M$, belongs to $\A$. Indeed, along the path from this occurrence of $a_\lambda$ to the output of a bracket monomial in $P_Ix$, each bracket applies a signed inner derivation. In the sum over $\lambda\in J$ only the scalar factor varies, so this sum defines a finite-rank operator. By Proposition~\ref{prop:fin} both sums vanish separately. Repeating the argument on each resulting identity for the remaining indices shows that every individual summand of~\eqref{eq:separate} vanishes.
+
+Choose a finite substitution and $x$ with $P_Ix\ne0$ as in Step~1. Add one fresh generator at each leaf, and let $J$ be the set of these new indices. This does not change $P_I$, while $v_J$ is, up to sign, the value of the ordinary tree on the new vectors. The values of this tree span $M$ by perfectness and induction on its depth. We can thus choose the new vectors and $f$ so that $f(v_J)\ne0$. The summand for this partition of $H=I\sqcup J$ is nonzero, a contradiction.
+\end{proof}
+
+\section{Decomposable forms and the dual module}\label{sec:form}
+
+\subsection{The symbols of inner derivations}
+We now pass from Theorem~\ref{thm:length} to the existence of a nonzero element of $M^\circ$ after a field extension. The first step uses the associated graded algebra
+\[
+ R=\gr\A=\bigoplus_{j\geq0}\A_j/\A_{j-1},\qquad
+ p(X)=D(X)+\A_0\in R_1\quad(X\in M^m).
+\]
+Since $[\g,\g]\subseteq\g$, the algebra $R$ is commutative and generated by the $p(X)$. The commutator with $T\in\g$ induces a derivation $\delta_T$ of $R$ satisfying $\delta_T p(X)=p(T\cdot X)$, with the convention of~\eqref{eq:comm}. In particular,
+\begin{equation}\label{eq:skew}
+ \delta_{D(X)}p(Y)=-\delta_{D(Y)}p(X)\qquad(X,Y\in M^m).
+\end{equation}
+Taking symbols of degree two in~\eqref{eq:quadratic} gives the Pl\"ucker relations
+\begin{equation}\label{eq:plucker}
+ \sum_{i=1}^n(-1)^{n-i}p(Y_{\widehat i})p(P,y_i)=0
+ \qquad (P\in M^{m-1},\ Y\in M^n).
+\end{equation}
+
+For an $m$-tuple $X$ let $X_{i\leftarrow y}$ denote the tuple obtained by replacing its $i$th entry by $y$. For $X,Y\in M^m$, relation~\eqref{eq:plucker} applied to $P=X_{\widehat m}$ and $(Y,x_m)$ reads
+\begin{equation}\label{eq:exchange}
+ p(X)p(Y)=\sum_{j=1}^m p(X_{m\leftarrow y_j})p(Y_{j\leftarrow x_m}).
+\end{equation}
+If a nonzero field-valued alternating form $\pi$ satisfies the same relation, choose $e=(e_1,\ldots,e_m)$ with $\pi(e)=1$. For every $x$ we have
+\[
+ x-\sum_{j=1}^m\pi(e_{j\leftarrow x})e_j\in\Rad\pi,\qquad
+ \Rad\pi=\{z\mid \pi(z,-,\ldots,-)=0\}.
+\]
+This follows by taking $Y=e$ and $x_m=x$ in~\eqref{eq:exchange}. Thus the radical has codimension $m$ and $\pi$ is the pullback of a volume form on the quotient. In particular $\pi$ is decomposable.
+
+\begin{lem}\label{lem:polarize}
+If there is an integer $h\geq1$ such that $p(X)^h=0$ for all $X\in M^m$, then $R_h=0$.
+\end{lem}
+
+\begin{proof}
+Let $r\in R$, $l\geq2$, and suppose $rp(X)^l=0$ for all $X$. We claim that
+\[
+ rp(X)^{l-1}p(Y)=0\qquad(X,Y\in M^m).
+\]
+We prove the claim for tuples sharing at least $m-d$ entries by induction on $d$. When $d=0$ it follows by alternation. After reordering, assume $x_i=y_i$ for $i\leq m-d$ and let $d\geq1$. For each $j>m-d$, the induction hypothesis gives
+\[
+ rp(X)^{l-1}p(Y_{j\leftarrow x_m})=0.
+\]
+Replace $x_m$ in the two indicated positions by $x_m+t y_j$ and compare the coefficients of $t$. With $H=rp(X)^{l-1}p(Y)$ this gives
+\[
+ H=-(l-1)rp(X)^{l-2}p(X_{m\leftarrow y_j})p(Y_{j\leftarrow x_m}).
+\]
+The terms in~\eqref{eq:exchange} for $j\leq m-d$ vanish by alternation. Summing over the other indices yields $dH=-(l-1)H$, proving the claim. Starting with $r=1$ and $l=h$ and absorbing one arbitrary symbol at a time into $r$, we conclude that every product of $h$ symbols vanishes. This is immediate for $h=1$.
+\end{proof}
+
+\begin{prop}\label{prop:decomposable}
+Let $M$ be an infinite-dimensional central simple $n$-Lie algebra over $K$. There exist an algebraically closed extension $E/K$ and a linear functional $\ell$ on $\Inn(M_E)$, where $M_E=E\otimes_K M$, such that
+\[
+ \pi(x_1,\ldots,x_m)=\ell(D(x_1,\ldots,x_m))
+\]
+is a nonzero decomposable $m$-form on $M_E$.
+\end{prop}
+
+\begin{proof}
+We first prove that some $p(X)$ is not nilpotent. Assume that every $p(X)$ is nilpotent. The exponents may depend on $X$, so we must obtain a uniform bound before applying Lemma~\ref{lem:polarize}.
+
+Let $\mathcal I=M^m$ and form the direct products $M^{\mathcal I}$, $\g^{\mathcal I}$ and $R^{\mathcal I}$. Use $D$, $p$ and $\delta$ coordinatewise. The nilradical of a commutative algebra over a field of characteristic zero is invariant under all derivations. Indeed, if $u^a=0$, expansion of $\delta^a(u^a)$ gives $a!(\delta u)^a\in(u)$, whence $\delta u$ is nilpotent. This applies also to $R^{\mathcal I}$.
+
+Take any prime ideal $\mathfrak p$ of $R^{\mathcal I}$ and put $E_0=\Frac(R^{\mathcal I}/\mathfrak p)$. Composing $p$ with the map to $E_0$ and extending by multilinearity gives an alternating form $\pi_0$ on $E_0\otimes_K M^{\mathcal I}$. Identity~\eqref{eq:exchange} holds on tuples of families coordinatewise and then on the scalar extension by multilinearity in the $2m$ entries. Thus the radical $N$ of $\pi_0$ has codimension at most $m$. View $M$ as the subspace of constant families. For a constant tuple $X$ the element $p(X)$ in the product is nilpotent. For any tuple $Y$ of families, $\delta_{D(Y)}p(X)$ is therefore nilpotent. By~\eqref{eq:skew},
+\[
+ \pi_0(D(X)\cdot Y)=-\pi_0(D(Y)\cdot X)=0.
+\]
+The derivation is applied before passage to the quotient, so no invariance of $\mathfrak p$ is required. The first expression vanishes for arbitrary $Y$ after extension of scalars. Taking one entry of $Y$ in $N$ shows that each constant $D(X)$ preserves $N$. Hence $N\cap(E_0\otimes_K M)$ is an ideal of the algebra of extended constants. The quotient has dimension at most $m<n$, so its bracket vanishes. It is also perfect and must be zero.
+
+As $\mathfrak p$ was arbitrary, $p(x,Y_2,\ldots,Y_m)$ is nilpotent in $R^{\mathcal I}$ whenever $x$ is constant. Apply $\delta_T$ for any $T\in\g^{\mathcal I}$. All terms other than $p(Tx,Y_2,\ldots,Y_m)$ still have a constant entry. It follows that this last element is nilpotent as well. By Lemma~\ref{lem:finite}, each family $Y_1$ has an expression
+\[
+ Y_1=\sum_{b\in B_0}T_b b,\qquad T_b\in\g^{\mathcal I},
+\]
+with the same finite set $B_0$ in every coordinate. Thus $p(Y_1,\ldots,Y_m)$ is nilpotent for all families. Taking $Y_i$ to be the $i$th coordinate projection on $\mathcal I=M^m$ gives an integer $h$ with $p(X)^h=0$ for every $X$. Now $R_h=0$ by Lemma~\ref{lem:polarize}. Since $R$ is generated in degree one, $\A=\A_{h-1}$, contrary to Theorem~\ref{thm:length}.
+
+Choose a prime ideal of $R$ avoiding a nonnilpotent $p(X)$ and let $E$ be an algebraic closure of the fraction field of the quotient. The map
+\[
+ \g\longrightarrow R_1\longrightarrow E,\qquad
+ T\longmapsto T+\A_0\longmapsto \ell(T)
+\]
+extends to an $E$-linear functional on $\Inn(M_E)=E\otimes_K\g$. Here the natural map $E\otimes_K\End_K(M)\to\End_E(M_E)$ is injective, as is seen by writing a tensor with $K$-linearly independent scalar coefficients. The resulting form is nonzero and decomposable by~\eqref{eq:exchange}.
+\end{proof}
+
+\subsection{From a volume form to a linear functional}
+
+The factorization through $D$ in Proposition~\ref{prop:decomposable} is important. It imposes a trace condition on the action of certain inner derivations on the quotient by the radical of $\pi$. We use this condition to produce a nonzero functional in the dual module.
+
+\begin{lem}\label{lem:volume}
+Let $M$ be an $n$-Lie algebra over a field of characteristic zero. If $\ell\in\Inn(M)^*$ and $\pi=\ell\circ D$ is a nonzero decomposable $m$-form, then $M^\circ\ne0$.
+\end{lem}
+
+\begin{proof}
+Let $N=\Rad\pi$, $V=M/N$ and denote the quotient map by $x\mapsto\bar x$. We use $\pi$ also for the induced volume form on the $m$-dimensional space $V$. If a tuple $Y$ contains at least two entries of $N$, then~\eqref{eq:comm} gives
+\[
+ \pi(D(Y)\cdot X)=-\pi(D(X)\cdot Y)=0
+ \qquad(X\in M^m).
+\]
+Taking one entry of $X$ in $N$ shows that $D(Y)N\subseteq N$. Taking $X$ projecting onto a basis of $V$ shows that the induced operator on $V$ has trace zero. In particular,
+\begin{equation}\label{eq:three}
+ [N,N,N,M,\ldots,M]\subseteq N.
+\end{equation}
+
+For $x,y\in N$, define a linear map $B(x,y):V^*\to V$ by
+\begin{equation}\label{eq:B}
+ B(x,y)\pi(\bar w_1,\ldots,\bar w_{m-1},-)
+   =\overline{[x,y,w_1,\ldots,w_{m-1}]}.
+\end{equation}
+This is well defined by~\eqref{eq:three} and the isomorphism $\bigwedge^{m-1}V\simeq V^*$ given by $\pi$. For $\phi,\psi\in V^*$ put $B_{\phi\psi}(x,y)=\phi(B(x,y)\psi)$. Each $B_{\phi\psi}$ is an alternating bilinear form on $N$.
+
+Fix independent $\phi,\psi\in V^*$ and choose a list $U$ of $m-2$ elements of $M$ whose images form a basis of $\ker\phi\cap\ker\psi$. For $m=2$, the list is empty. Write
+\[
+ \pi(\bar U,-,-)=d\,\phi\wedge\psi,\qquad d\ne0.
+\]
+Since $D(U,x,y)$ annihilates every entry of $U$, fixing $U$ gives the ternary Lie bracket $[x,y,z]_U=[U,x,y,z]$. The space $N$ is a subalgebra by~\eqref{eq:three}. For $x,y\in N$ let $\rho(x,y)$ be the induced operator on $V/\Span(\bar U)$. It has trace zero since the action on $\Span(\bar U)$ is trivial. In the coordinates $\phi,\psi$, formula~\eqref{eq:B} gives
+\[
+ \rho(x,y)=d
+ \begin{pmatrix}
+ B_{\phi\psi}(x,y)&-B_{\phi\phi}(x,y)\\
+ B_{\psi\psi}(x,y)&-B_{\psi\phi}(x,y)
+ \end{pmatrix}.
+\]
+Thus $B_{\phi\psi}=B_{\psi\phi}$, and $B(x,y)$ is symmetric as a bilinear form on $V^*$.
+
+Put $a=B_{\phi\phi}$, $b=B_{\phi\psi}$ and $c=B_{\psi\psi}$. Applying~\eqref{eq:quadratic} for the ternary bracket and passing to the quotient gives, for $x,y,z,w\in N$,
+\[
+ \rho([x,y,z]_U,w)=\rho(x,y)\rho(z,w)+
+ \rho(y,z)\rho(x,w)+\rho(z,x)\rho(y,w).
+\]
+The trace of the left-hand side is zero. On the right, the trace of the first product divided by $d^2$ is
+\[
+ 2b(x,y)b(z,w)-a(x,y)c(z,w)-c(x,y)a(z,w).
+\]
+Taking the cyclic sum in $x,y,z$ gives
+\begin{equation}\label{eq:wedge}
+ a\wedge c=b\wedge b .
+\end{equation}
+
+Let $\mathcal Q$ be the space of alternating bilinear forms on $N$ modulo the subspace of finite-rank forms. Denote a class by $\langle\,\cdot\,\rangle$. For $\eta\in\mathcal Q^*$ define the symmetric form $Q$ on $V^*$ by
+\[
+ Q_{\phi\psi}=\eta(\langle B_{\phi\psi}\rangle).
+\]
+Fix $x,y\in N$ in~\eqref{eq:wedge} and take the class of the resulting bilinear form in the two remaining variables. The mixed terms disappear since they are sums of exterior products of linear functionals. Applying $\eta$ and writing $P=B(x,y)$ gives
+\begin{equation}\label{eq:mixed}
+ P_{\phi\phi}Q_{\psi\psi}+P_{\psi\psi}Q_{\phi\phi}
+       -2P_{\phi\psi}Q_{\phi\psi}=0 .
+\end{equation}
+Every linear relation among the entries of $B(x,y)$ valid for all $x,y$ is also satisfied by the entries of $Q$. As $V$ is finite-dimensional, $Q$ belongs to the linear span of the $B(x,y)$. We can therefore put $P=Q$ in~\eqref{eq:mixed}. It follows that $Q$ restricts to a degenerate form on every two-dimensional subspace and has rank at most one.
+
+As $\eta$ varies, these forms $Q$ constitute a linear subspace. If it is nonzero, there is a fixed $0\ne v\in V$ such that each $Q$ is a multiple of $v\otimes v$. Indeed, the sum of two symmetric rank-one forms with distinct image lines has rank two. Since $m\geq2$, we can choose $0\ne f\in V^*$ with $f(v)=0$ in this case. If all $Q$ are zero, choose any nonzero $f\in V^*$. For every $\psi\in V^*$ we now have $\eta(\langle B_{f\psi}\rangle)=0$ for every $\eta$, so $B_{f\psi}$ has finite rank.
+
+Pull $f$ back to $M$ and choose a finite-dimensional complement of $N$. Expand $f([x_1,\ldots,x_n])$ with respect to this decomposition. Terms with at least three entries from $N$ vanish by~\eqref{eq:three}. The terms with two such entries use only finitely many finite-rank forms $B_{f\psi}$, by taking the other entries from a fixed basis of the complement. Terms with at most one entry from $N$ involve only finitely many linear functionals on $N$. Hence this $n$-linear form factors in each entry through a finite-dimensional quotient of $M$, as required.
+\end{proof}
+
+\begin{cor}\label{cor:dual}
+For every infinite-dimensional central simple $n$-Lie algebra $M$ over $K$ there exists an algebraically closed field extension $E/K$ such that $(E\otimes_K M)^\circ\ne0$.
+\end{cor}
+
+\begin{proof}
+Apply Lemma~\ref{lem:volume} to the form given by Proposition~\ref{prop:decomposable}.
+\end{proof}
+
+\section{A simple linearly compact completion}\label{sec:completion}
+
+We now construct the completion in Theorem~B. Recall that a linearly compact vector space over a discrete field is a topological product of finite-dimensional discrete vector spaces. A linearly compact $n$-Lie algebra is such a space with a continuous bracket. All duals below are algebraic duals unless a topology is specified.
+
+\begin{lem}\label{lem:socle}
+Let $M$ be an $n$-Lie algebra and let $0\ne f\in M^\circ$. The right $\A$-module $f\A$ contains a simple submodule.
+\end{lem}
+
+\begin{proof}
+Set $V_j=f\A_j$ and $V=f\A$. All the $V_j$ are finite-dimensional by Lemma~\ref{lem:dual}. Suppose first that every nonzero submodule of $V$ has a nonzero intersection with $V_1$. In any chain of nonzero submodules, one of these intersections has minimal dimension and is contained in all the others. The intersection of the chain is therefore nonzero. Zorn's lemma gives a minimal nonzero submodule.
+
+Otherwise choose a nonzero submodule $N$ with $N\cap V_1=0$, and choose $j$ such that $N\cap V_j\ne0$. We show that $N\cap V_j$ is a submodule. Let $w=fT\in N\cap V_j$ with $T\in\A_j$, and let $D=D(x,x_2,\ldots,x_m)$. The spaces $f\g$ and $w\g$ are finite-dimensional and have zero intersection. Since evaluation maps $M$ onto the dual of every finite-dimensional subspace of $M^*$, there exists $x'\in M$ such that
+\[
+ \lambda(x')=\lambda(x)\quad(\lambda\in f\g),\qquad
+ \nu(x')=0\quad(\nu\in w\g).
+\]
+Put $D'=D(x',x_2,\ldots,x_m)$. By moving the first entry of the bracket to the last position, we see that $f(D-D')=0$ and $wD'=0$. Thus
+\[
+ wD=w(D-D')=f[T,D-D']\in V_j
+\]
+because $[\A_j,\g]\subseteq\A_j$. This proves the assertion. The finite-dimensional nonzero module $N\cap V_j$ contains a simple submodule.
+\end{proof}
+
+\begin{prop}\label{prop:completion}
+Let $M$ be a simple $n$-Lie algebra over $E$ such that $M^\circ\ne0$. Then $M$ embeds densely in a linearly compact $n$-Lie algebra $\whM$ which has no nonzero proper ideals.
+\end{prop}
+
+\begin{proof}
+Choose a simple right submodule $W\subseteq M^\circ$ by Lemmas~\ref{lem:dual} and~\ref{lem:socle}. Give $\whM=W^*$ the topology of pointwise convergence, with $E$ discrete. In terms of a basis of $W$, this is a product of copies of $E$ and hence linearly compact. The evaluation map
+\[
+ M\longrightarrow W^*,\qquad x\longmapsto (w\mapsto w(x))
+\]
+has kernel $W^\perp$, a proper ideal of $M$. It is therefore injective. Its image is dense by surjectivity of evaluation on finite-dimensional subspaces of $W$.
+
+For $w\in W$, the form $(x_1,\ldots,x_n)\mapsto w([x_1,\ldots,x_n])$ factors through $M/(w\g)^\perp\simeq(w\g)^*$ in each entry. Pulling it back by the restriction $W^*\to(w\g)^*$ gives a continuous multilinear form $\beta_w$ on $\whM$. Uniqueness of the extension by density implies linearity in $w$. Define
+\[
+ [\xi_1,\ldots,\xi_n](w)=\beta_w(\xi_1,\ldots,\xi_n)
+ \qquad(\xi_1,\ldots,\xi_n\in\whM).
+\]
+The bracket is continuous and agrees with the original bracket on $M$. Alternation and the fundamental identity follow by density.
+
+Let $J$ be a nonzero ideal of $\whM$. Its annihilator in $W$ is a proper right $\A$-submodule, since the extension of $X\in\g$ acts by $(X\xi)(w)=\xi(wX)$. Simplicity of $W$ shows that the annihilator is zero. Equivalently, $J$ projects onto the dual of each finite-dimensional subspace of $W$, so $J$ is dense.
+
+It remains to show that $J$ is open. Put $\widehat{\g}=\Inn(\whM)$. For $u\in W$ we have
+\begin{equation}\label{eq:actions}
+ u\widehat{\g}=u\g .
+\end{equation}
+Indeed, the entries defining any inner derivation of $\whM$ can be matched by elements of $M$ on $(u\g)^*$, which is all that is needed to determine its action on $u$. Fix $0\ne w\in W$ and let $W_j$ be the span of $w$ multiplied on the right by products of at most $j$ members of $\widehat{\g}$. Then $W_j=w\A_j$ by~\eqref{eq:actions}, so $\dim_E W_j<\infty$ and $W=\bigcup_{j\geq0}W_j$ by simplicity. Put $W_{-1}=0$.
+
+The graded space $\gr W=\bigoplus_{j\geq0}W_j/W_{j-1}$ is a cyclic graded module over $\Sym(\widehat{\g})$, since commutators lower product length. Set
+\[
+ H=\{X\in\widehat{\g}\mid wX=0\}.
+\]
+For $X\in H$ and a product $T$ of at most $j$ inner derivations, $wTX=w[T,X]\in W_j$. Hence $H$ acts trivially on $\gr W$, and the action factors through $\Sym(\widehat{\g}/H)$. This is a polynomial ring in finitely many variables since $\widehat{\g}/H\simeq w\g$ as vector spaces.
+
+Using density of $J$ on $(w\g)^*$, choose finitely many $D_i=D(\xi_{i1},\ldots,\xi_{im})$, with $\xi_{ij}\in J$, such that $wD_1,\ldots,wD_l$ span $w\widehat{\g}$. Their classes span $\widehat{\g}/H$. The submodule of $\gr W$ killed by all these degree-one classes is finite-dimensional. Indeed, it is finitely generated by Noetherianity and is annihilated by the ideal of positive-degree polynomials. Consequently
+\[
+ U=\{u\in W\mid uD_i=0\text{ for }1\leq i\leq l\}
+\]
+is finite-dimensional. The highest nonzero symbol of each nonzero member of $U$ lies in the preceding graded submodule, so the filtration degrees of these members are bounded.
+
+The transpose of $W\to W^{\oplus l}$, $u\mapsto(uD_1,\ldots,uD_l)$, has image $U^\perp$, since a linear functional on the image of a linear map extends to the codomain. Thus
+\[
+ U^\perp=\sum_{i=1}^l D_i\whM\subseteq J .
+\]
+As $U^\perp$ is open, the dense subspace $J$ equals $\whM$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~B]
+Take an algebraic closure $K$ of $C$ and put $M=K\otimes_C L$. By Lemma~\ref{lem:density}, $M$ is central simple. If $M$ is finite-dimensional, take $E=K$ and give $M$ the discrete topology. Otherwise Corollary~\ref{cor:dual} gives an algebraically closed extension $E/K$ with $(E\otimes_K M)^\circ\ne0$. By Lemma~\ref{lem:density}, $E\otimes_K M\simeq E\otimes_C L$ is simple. The result follows from Proposition~\ref{prop:completion}.
+\end{proof}
+
+\section{The formal models and the embedding theorem}\label{sec:models}
+
+Let $E$ be an algebraically closed extension of $F$. We use the coefficient topology on formal power series, with $E$ discrete. A \emph{dense realization} of an $F$-algebra $L$ in an $E$-algebra $V$ will mean an injective $F$-linear homomorphism whose image has dense $E$-linear span. The induced map $E\otimes_F L\to V$ need not be injective.
+
+\begin{prop}\label{prop:densemodels}
+Let $L$ be simple, let $C=\Cent_F(L)$ and suppose that $\dim_C L=\infty$. Over some algebraically closed extension $E/C$, the algebra $E\otimes_C L$ embeds densely in one of the following three models.
+\[
+ \begin{array}{ll}
+ S^n=\JJ_n(E), & [f_1,\ldots,f_n]=\Jac_t(f_1,\ldots,f_n)\pmod{E1},\\[2pt]
+ W^n=E[[t_1,\ldots,t_m]], &
+ [f_1,\ldots,f_n]=\det\begin{pmatrix} f_1&\cdots&f_n\\
+                  \df f_1&\cdots&\df f_n \end{pmatrix},\\[6pt]
+ \SW^n=E[[t]]^m, &
+ [v_1,\ldots,v_n]=\displaystyle\sum_{j=1}^n(-1)^{n+j}
+          \det(v_1,\ldots,\widehat v_j,\ldots,v_n)v_j'.
+ \end{array}
+\]
+Here $\df f$ is the column of partial derivatives and the $v_j$ are columns.
+\end{prop}
+
+\begin{proof}
+Apply Theorem~B. The finite-dimensional case in~\cite[Theorem~0.1]{CK} is excluded. We recall how the three displayed brackets follow from the graded description in~\cite[Proposition~2.4, Theorem~4.1(b) and Remark~4.2]{CK}. If $\mu$ is the distinguished element, the bracket on the component of degree $-1$ is obtained from
+\[
+ [\cdots[[\mu,a_1],a_2],\ldots,a_n].
+\]
+A common nonzero scalar factor can be absorbed by scaling the space, since $E$ contains the required $m$th root.
+
+In case (ii) of~\cite[Theorem~4.1(b)]{CK}, the Hamiltonian realization of $\mathrm{SHO}'(n,n)$ has constants in the kernel of the Hamiltonian map. Its degree $-1$ component is the space of formal functions of the even variables modulo constants, as in~\cite[Remark~4.2(ii)]{CK}. Bracketing $\mu=\xi_1\cdots\xi_n$ successively on the right with functions $f_j(t)$ contracts the odd variables with the columns $\df f_j$, up to signs depending only on the degrees. This gives the class of the Jacobian. The quotient here is essential since constants are central in the full function space.
+
+In case (iii), use the odd contact realization of $\mathrm{SKO}'(m,m+1;1)$ with $\mu=\xi_1\cdots\xi_{m+1}$. For a function $f$ of the even variables, the odd contact bracket on the right contracts with the column
+\[
+ (\partial_1 f,\ldots,\partial_m f,(\mathcal E-2)f)^{\mathsf t},
+ \qquad \mathcal E=\sum_{i=1}^m t_i\partial_i ,
+\]
+up to the common degree sign. Subtracting the sum of the first $m$ rows multiplied by $t_i$ from the last row of the resulting determinant gives the row $(-2f_j)_j$. This yields $W^n$.
+
+In case (iv), compute in $S'(1,m)=S(1,m)\oplus E\mu$ with $\mu=\xi_1\cdots\xi_m\partial_t$, as in~\cite[(4.1)]{CK}. The degree $-1$ fields are $V_v=\sum v_i(t)\partial_{\xi_i}$. Apply the iterated supercommutator to $\xi_i$. A nonzero term has exactly one field $V_{v_j}$ to the right of $\mu$. We then have $\mu V_{v_j}(\xi_i)=\xi_1\cdots\xi_m v_{ij}'$. The other $m$ fields contribute the determinant of the remaining columns. There is one such term for each $j$ and alternation fixes their relative signs.
+
+We verify that an abstract identification of the completion $\whM=W^*$ in Proposition~\ref{prop:completion} with the corresponding model preserves the topology. Pull the continuous dual of the model back to $Y\subseteq(\whM)^*$. Both $W$ and $Y$ are simple right modules for $\widehat{\g}=\Inn_E(\whM)$. Indeed, in either dual the annihilator of a nonzero proper submodule would be a nonzero proper closed ideal, since the ambient space is the full algebraic dual of its continuous dual. Also $y\widehat{\g}$ is finite-dimensional for each $y\in Y$, as any given finite jet of the bracket uses only finitely many input coefficients.
+
+If $W\ne Y$, then $W\cap Y=0$. Choose nonzero $w\in W$ and $y\in Y$. The space $w\widehat{\g}$ is finite-dimensional by the construction of the completion. One can prescribe a vector's values independently on the two finite-dimensional spaces $w\widehat{\g}$ and $y\widehat{\g}$. In each basic inner derivation replace one input by a vector agreeing with it on the former space and vanishing on the latter. Alternation shows that the resulting operator $D$ has the same action on $w$ and satisfies $yD=0$. Choose finitely many such $D_i$ with $wD_i$ spanning $w\widehat{\g}$. The filtration argument at the end of the proof of Proposition~\ref{prop:completion} now gives
+\[
+ \sum_i D_i\whM=U^\perp,\qquad
+ U=\{u\in W\mid uD_i=0\text{ for every }i\},\qquad \dim_E U<\infty .
+\]
+Hence $y$ vanishes on $U^\perp$ and belongs to $U$, a contradiction. Thus $Y=W$, and the topologies of pointwise convergence coincide.
+\end{proof}
+
+\begin{rem}\label{rem:polar}
+In any dense realization, a continuous multilinear identity on $L$ extends to the model by scalar extension and continuity. For polynomial identities we first polarize over the infinite field $F$. In particular, if a coefficient of a polynomial differential expression can be nonzero in the formal model, it can be nonzero on inputs from $L$. More generally, the closure of the $E$-span of its values on $L$ contains its values on the whole model. This does not require individual elements of $L$ to realize arbitrary jets with coefficients in $E$.
+\end{rem}
+
+\subsection{Embeddings into the Jacobian algebra}
+
+We first check the condition on the target in~\cite{CCOT}. In the terminology of~\cite[Appendix~A]{CK}, an algebra of type $S$ is given by a commutative associative algebra $A$ with $A^2\ne0$ and an $n$-dimensional Lie subalgebra $\mathfrak d\subseteq\Der_F A$ such that $A$ has no nonzero proper $\mathfrak d$-stable ideals. Its bracket is $\det(D_i f_j)$ for a basis $D_1,\ldots,D_n$ of $\mathfrak d$.
+
+\begin{lem}\label{lem:type}
+As an $F$-algebra, $S=S_n(E)$ with the Jacobian bracket is a Cantarini--Kac algebra of type $S$. Moreover,
+\[
+ S'=S,\qquad Z(S)=E1,\qquad S'/(S'\cap Z(S))=\JJ_n(E).
+\]
+\end{lem}
+
+\begin{proof}
+Take $\mathfrak d=\sum_{i=1}^n F\partial_{t_i}\subseteq\Der_F(S)$. The partial derivatives commute and are $F$-linearly independent. Let $I$ be a nonzero $\mathfrak d$-invariant associative ideal of $S$. Choose a monomial with nonzero coefficient in the lowest nonzero homogeneous component of $0\ne f\in I$. Differentiating $f$ according to its multi-index yields an element of $I$ with nonzero constant term, which is a unit. Thus $I=S$. Termwise integration gives
+\[
+ \Jac_t\left(t_1,\ldots,t_{n-1},\int_0^{t_n}f\,dt_n\right)=f.
+\]
+Finally, inserting all but one of the coordinates into the bracket tests the corresponding partial derivative of a central element. The common kernel of these derivatives is $E1$.
+\end{proof}
+
+\begin{prop}\label{prop:models}
+Every simple linearly compact $n$-Lie algebra over $E$ admits an $E$-linear embedding into $\JJ_n(E)$.
+\end{prop}
+
+\begin{proof}
+By~\cite[Theorem~0.1]{CK} there are four cases. We use the formulas of Proposition~\ref{prop:densemodels} and formal power series versions of the embeddings in~\cite[Proposition~5.1 and Theorems~5.2 and~5.3]{CCOT}. The rows of each Jacobian are ordered according to the indicated coordinates. For $S^n$ the map is the identity on $\JJ_n(E)$.
+
+\smallskip
+\noindent\textit{The algebra $W^n$.}
+The underlying space is $E[[x_1,\ldots,x_m]]$, and $[f_1,\ldots,f_n]_W$ is the determinant with first row $(f_j)_{j=1}^n$ and subsequent rows $(\partial_{x_i}f_j)_{j=1}^n$ for $1\leq i\leq m$. In the coordinates $(t,x_1,\ldots,x_m)$ put
+\[
+ h(t)=(1+mt)^{1/m},\qquad h(0)=1.
+\]
+Since $h'h^m=h$, we have
+\[
+ \Jac_{t,x}(hf_1,\ldots,hf_n)=h'h^m[f_1,\ldots,f_n]_W
+                              =h[f_1,\ldots,f_n]_W .
+\]
+If $hf$ is constant, differentiation with respect to $t$ gives $f=0$. Thus $f\mapsto hf+E1$ is the required embedding.
+
+\smallskip
+\noindent\textit{The algebra $\SW^n$.}
+Write the elements as columns $v_i\in E[[t]]^m$. With the convention of~\cite[Theorem~0.1(a)(iv)]{CK}, the bracket is
+\[
+ [v_1,\ldots,v_n]_{\SW}
+ =\sum_{i=1}^n(-1)^{n+i}
+       \det(v_1,\ldots,\widehat v_i,\ldots,v_n)\,v_i'(t).
+\]
+Indeed, for columns supported in individual components the expression vanishes unless every component occurs. When the $j$th component is repeated in positions $j,j+1$ and the others are in order, the two surviving terms give the factor $(-1)^{n+j}(f_j'f_{j+1}-f_{j+1}'f_j)$, where $f_i$ is the entry of the $i$th column in its chosen component. For $v=(v^{(1)},\ldots,v^{(m)})^\top$ put
+\[
+ \ell_v=\sum_{j=1}^m x_j v^{(j)}(t).
+\]
+Expanding the Jacobian along its last row gives
+\[
+ \Jac_{x,t}(\ell_{v_1},\ldots,\ell_{v_n})=\ell_{[v_1,\ldots,v_n]_{\SW}}.
+\]
+Comparing the coefficients of $x_1,\ldots,x_m$ proves injectivity modulo constants. With the opposite overall sign for the bracket, one replaces $t$ by $-t$ in $\ell_v$.
+
+\smallskip
+\noindent\textit{The algebra $O^n$.}
+Choose a basis $e_1,\ldots,e_{n+1}$ with
+\[
+ [e_1,\ldots,\widehat e_i,\ldots,e_{n+1}]=(-1)^{n+1-i}e_i.
+\]
+Put $q=(1-\sum_{j=1}^n x_j^2)^{1/2}$ with $q(0)=1$ and set $(u_1,\ldots,u_{n+1})=(x_1,\ldots,x_n,q)$. Since $\partial_{x_i}q=-x_i/q$,
+\[
+ q\Jac_x(u_1,\ldots,\widehat u_i,\ldots,u_{n+1})=(-1)^{n+1-i}u_i.
+\]
+Consider the change of coordinates
+\[
+ y_1=\int_0^{x_1}q(s,x_2,\ldots,x_n)^{-1}\,ds,\qquad
+ y_i=x_i\quad(2\leq i\leq n).
+\]
+It has identity linear part and Jacobian determinant $q^{-1}$. By the chain rule, substitution $f(y)\mapsto f(y(x))$ is an isomorphism from the standard Jacobian bracket to $q\Jac_x$. Compose $e_i\mapsto u_i$ with the inverse substitution and pass to the quotient by the constants. The linear terms of $x_1,\ldots,x_n$ and the nonzero quadratic term of $q$ show that the resulting map is injective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C]
+Let $C=\Cent_F(L)$. Combining Theorem~B with Proposition~\ref{prop:models}, we obtain an $E$-linear embedding
+\[
+ \Phi:E\otimes_C L\lhook\joinrel\longrightarrow \JJ_n(E)
+\]
+for some algebraically closed extension $E/C$. Restricting $\Phi$ to $1\otimes L$ gives the required $F$-linear embedding. By Lemma~\ref{lem:type}, this proves the conjecture of Camacho, Cao, Omirov and Tan.
+
+It remains to deal with the assertion about the ground field. The finite-dimensional case follows from Proposition~\ref{prop:models} over $F$. Suppose that $\kappa=\dim_F L$ is infinite and $\kappa<|F|$. Evaluation at a fixed nonzero element of $L$ embeds $C$ into $L$ as an $F$-vector space. If $a\in C$ were transcendental over $F$, the elements $(a-\lambda)^{-1}$ for $\lambda\in F$ would be linearly independent over $F$, as is seen by clearing denominators. This contradicts $\dim_F C\leq\kappa$. Thus $C=F$.
+
+Fix an $F$-basis $(e_i)_{i\in I}$ of $L$. Let $F_0\subseteq F$ be the field generated over $\mathbb Q$ by all structure constants in this basis. For each $i$, take the unique representative $f_i$ of $\Phi(1\otimes e_i)$ with zero constant term. Adjoin all the coefficients of the $f_i$ to $F_0$ to obtain $E_0\subseteq E$. Since $n$ is finite and each series has at most countably many coefficients, both fields have cardinality at most $\kappa$. The transcendence degree of $F$ over $F_0$ exceeds $\kappa$, since otherwise $|F|\leq\kappa$. We may therefore embed $E_0$ into $F$ over $F_0$ by mapping a transcendence basis to an algebraically independent set and using algebraic closedness of $F$.
+
+Apply this field embedding to the coefficients of the $f_i$ and extend the resulting assignment on the $e_i$ by $F$-linearity. The bracket relations modulo constants are preserved coefficientwise because the structure constants lie in $F_0$. For any finite set of distinct basis elements, the corresponding series are $E$-linearly independent modulo constants. Their matrix of nonconstant coefficients therefore has a nonzero minor of full column rank. This minor remains nonzero under the field embedding, which proves injectivity over $F$.
+\end{proof}
+
+\begin{rem}
+The preceding embedding of $\SW^n$ illustrates why we use Theorem~B directly in the classification. Every element of the image has zero coefficient at $x_1^2$, even after adding arbitrary constants. Thus the image lies in a proper closed subspace of $\JJ_n(E)$.
+\end{rem}
+
+\section{The four constructions and their local realizations}\label{sec:data}
+
+\subsection{Finite dimension over the centroid}
+
+For the data $(C,G)$ in Theorem~A define $\nu$ on columns of $C^{n+1}$ by
+\[
+ z^{\mathsf t}\nu(v_1,\ldots,v_n)=\det(v_1,\ldots,v_n,z)
+ \qquad(z\in C^{n+1}).
+\]
+The algebra of type $O$ is $C^{n+1}$, regarded as an $F$-vector space, with bracket
+\begin{equation}\label{eq:Oform}
+ [v_1,\ldots,v_n]=G\nu(v_1,\ldots,v_n).
+\end{equation}
+
+\begin{prop}\label{prop:O}
+The infinite-dimensional simple $F$-algebras which are finite-dimensional over their centroid are precisely those of type $O$. Two such algebras are isomorphic if and only if~\eqref{eq:Oequiv} holds.
+\end{prop}
+
+\begin{proof}
+Let $L$ be infinite-dimensional and simple, and suppose it is finite-dimensional over $C=\Cent_F L$. By Lemma~\ref{lem:density}, on extending scalars to an algebraic closure of $C$ we obtain a finite-dimensional simple algebra. Hence $\dim_C L=n+1$ by~\cite{Ling}. In any $C$-basis the alternating bracket has the form~\eqref{eq:Oform} for a unique matrix $G$. Since
+\[
+ \nu(Tv_1,\ldots,Tv_n)=(\det T)T^{-\mathsf t}\nu(v_1,\ldots,v_n),
+\]
+a linear isomorphism with matrix $T$ transforms $G$ into $(\det T)^{-1}TGT^{\mathsf t}$. After extending scalars this matrix can be taken to be the identity. Thus $G$ is symmetric and nonsingular.
+
+Conversely, over the algebraic closure, congruence followed by a scalar change of basis takes any such $G$ to the identity with the indicated transformation rule. Indeed, replacing $T$ by $aT$ multiplies the transformed matrix by $a^{-m}$. It follows by scalar extension that the bracket over $C$ satisfies the fundamental identity and is simple. On restricting scalars the $F$-span $\g$ of the inner derivations is still a $C$-space, since a scalar may be put into any fixed entry. For any nonzero $F$-ideal $I$, the subspace $\g I$ is nonzero by centerlessness and is a $C$-ideal contained in $I$. Thus $I=L$. The centroid contains $C$ and is commutative, so its elements are $C$-linear. Upon extension to the algebraic closure they are scalar by Schur's lemma. Thus the centroid is $C$. An isomorphism must consequently be semilinear over an $F$-isomorphism of the two centroids. The formula for $\nu$ gives exactly~\eqref{eq:Oequiv}.
+\end{proof}
+
+\subsection{The differential constructions}
+
+All tensor products and exterior powers of modules in the following formulas are over $B$. The module $\DD$ has rank $r$. Write $\DD^*=\Hom_B(\DD,B)$ and let $\df b$ be the functional $X\mapsto X(b)$. We give formulas on principal open sets where the modules are free. Derivations extend by the quotient rule, and in a basis $\partial_1,\ldots,\partial_r$ of $\DD$ we use the column $\df b=(\partial_i b)_i$. For a line module with basis $e$ write
+\[
+ \alpha(e^{\otimes m})=c\,\partial_1\wedge\cdots\wedge\partial_r
+\]
+with $c$ a unit in the localization.
+
+\smallskip
+\noindent\textit{Type $W$.} Here $r=m$. On $M$ put
+\begin{equation}\label{eq:Wform}
+ [ef_1,\ldots,ef_n]
+   =ec\det\begin{pmatrix} f_1&\cdots&f_n\\
+                          \df f_1&\cdots&\df f_n\end{pmatrix}.
+\end{equation}
+
+\smallskip
+\noindent\textit{Type $\SW$.} Choose a local basis $e_1,\ldots,e_m$ of $M$ and put $\partial=\alpha(e_1\wedge\cdots\wedge e_m)$. On $M$, using column coordinates in this basis, put
+\begin{equation}\label{eq:SWform}
+ [v_1,\ldots,v_n]=\sum_{j=1}^n(-1)^{n+j}
+       \det(v_1,\ldots,\widehat v_j,\ldots,v_n)\,\partial v_j .
+\end{equation}
+
+\smallskip
+\noindent\textit{Type $S$.} Here $r=n$. Write $\nabla e=e\theta$, where $\theta$ is a local section of $\DD^*$. Define a bracket on $M$ by
+\begin{equation}\label{eq:Sform}
+ [ef_1,\ldots,ef_n]
+   =ec\det(\df f_1+f_1\theta,\ldots,\df f_n+f_n\theta).
+\end{equation}
+Set
+\begin{equation}\label{eq:derived}
+ P=[M,\ldots,M],\qquad M^\nabla=\bigcap_{X\in\DD}\ker\nabla_X,
+ \qquad L=P/(P\cap M^\nabla).
+\end{equation}
+In this type the algebra associated with the data is $L$. Brackets of subspaces always denote $F$-linear spans.
+
+For a change $e\mapsto ue$ in~\eqref{eq:Wform} or~\eqref{eq:Sform}, the coefficient $c$ changes to $u^mc$ and each $f_j$ to $u^{-1}f_j$. In~\eqref{eq:Wform} the extra derivative terms are multiples of the first row. In~\eqref{eq:Sform} they cancel with the change $\theta\mapsto\theta+u^{-1}\df u$. A change of basis of $\DD$ cancels against the change of $c$. For~\eqref{eq:SWform} the derivative of a change-of-basis matrix contributes zero by the cofactor identity
+\[
+ \sum_j(-1)^{n+j}\det(v_1,\ldots,\widehat v_j,\ldots,v_n)v_j=0.
+\]
+The determinant factor is canceled by the change of $\partial$. Thus the brackets are defined globally. In particular an equivalence in~\eqref{eq:equiv} carries one bracket to the other and preserves the spaces in~\eqref{eq:derived}.
+
+\subsection{Formal coordinates and jets}
+
+By a jet of order $k$ at the origin we mean reduction modulo monomials of degree greater than $k$. The next result applies even if the coefficient algebra is infinitely generated.
+
+\begin{lem}\label{lem:jets}
+The three differential constructions satisfy the fundamental identity. They admit dense realizations in $W^n$, $\SW^n$ and $S^n$, respectively, over an algebraic closure of $\Frac B$. At any prime of $B$, after extending the residue field, there is a formal realization of the sections of $M$ whose linear span surjects onto every space of finite jets in the corresponding full series space. In type $S$ the same assertion holds for $P$ before taking the quotient.
+
+In types $W$ and $\SW$ each inner derivation has the form of a first-order operator $T$ with symbol $X\in\DD$, that is, $T(bv)=bT(v)+X(b)v$. In type $S$, a bracket with $m$ fixed entries in $P$ acts on $M$ as $\nabla_X$ for some $X\in\DD$. In all three cases the symbols span $\DD$ over $B$. In type $S$ we have
+\begin{equation}\label{eq:jets}
+ BP=M,\qquad B\nabla P=M\otimes_B\DD^*,\qquad Z(P)=P\cap M^\nabla .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+The ideal generated by all $\det(X_i b_j)_{i,j=1}^r$, for $X_i\in\DD$, $b_j\in B$, is nonzero. Indeed, evaluation on $B$ separates the elements of $\DD$ over the fraction field. The ideal is stable under $\DD$ since
+\[
+ Y(X_i b_j)=[Y,X_i]b_j+X_i(Yb_j).
+\]
+Hence it is $B$. Fix a prime and choose a minor invertible there. After localization we may choose a basis $\partial_i$ such that $\partial_i b_j=\delta_{ij}$. These derivations commute since their commutators lie in the distribution and vanish on the $b_j$. Shrinking the principal open set, we may take a basis of $M$ consisting of sections from $M$.
+
+With a bar denoting evaluation in the residue field, define
+\[
+ \tau(f)=\sum_{\nu\in\mathbb N^r}\frac{\overline{\partial^\nu f}}{\nu!}\,t^\nu
+\]
+on the localization. This is an algebra homomorphism intertwining $\partial_i$ with $\partial_{t_i}$. Since $\tau(b_j)=\bar b_j+t_j$, the residue-field span of $\tau(B)$ contains every polynomial. Apply $\tau$ componentwise in the chosen frame. At the zero prime this map is injective by its constant term.
+
+For type $W$ choose a formal unit $u$ with $u^m=\tau(c)$, extending the residue field if necessary. Sending $ef$ to $u\tau(f)$ gives the ordinary Wronskian bracket. For type $\SW$, the generator $\partial$ determined by the frame maps to $h(t)\partial_t$ with $h$ a unit. The coordinate $y=\int_0^t h(s)^{-1}\,ds$ changes it to $\partial_y$.
+
+For type $S$, flatness implies that $\tau(\theta)$ is closed in the commuting coordinates. Termwise integration of its homogeneous parts gives a primitive with zero constant term. Its exponential $u$ satisfies $u^{-1}\df u=\tau(\theta)$. Under $ef\mapsto u\tau(f)$ the bracket becomes $h\Jac_t$, where $h=\tau(c)u^{-m}$. The change
+\[
+ y_1=\int_0^{t_1}h(s,t_2,\ldots,t_n)^{-1}\,ds,\qquad
+ y_j=t_j\quad (j>1)
+\]
+has invertible linear part and Jacobian $h^{-1}$. It removes the weight by the chain rule. At the zero prime a section maps to a constant exactly when it is horizontal. Multiplication by a unit and the coordinate changes above are invertible on every jet space. Since a Jacobian on full formal series can have any prescribed value by integration, the span of the image of $P$ also surjects onto every jet space. Here one uses multilinearity and jets of one higher order for the inputs.
+
+The formal brackets in types $W,\SW$ satisfy the fundamental identity by~\cite{CK}. For the full Jacobian bracket, the cofactor vector fields are divergence-free since terms with mixed second derivatives cancel in pairs. For any vector field $X$, differentiation of a determinant gives
+\begin{equation}\label{eq:divjac}
+ \sum_j\Jac_t(f_1,\ldots,Xf_j,\ldots,f_n)
+     -X\Jac_t(f_1,\ldots,f_n)=(\Div X)\Jac_t(f_1,\ldots,f_n).
+\end{equation}
+This proves the identity before taking the quotient. Injectivity at the zero prime transfers the identities to $M$. Thus $P$ is an ideal of $M$ and its horizontal sections are central.
+
+Expansion in the last column gives the asserted symbols. The coefficients define elements of $\DD$ independently of the frame, since their action on $B$ determines them. In type $S$ the symbol is obtained by contracting the other covariant differentials against $\alpha$. At each maximal ideal the first jets span the full space after residue-field extension. For $W$ one uses a constant and $m-1$ coordinate functions, for $\SW$ the $m$ constant columns, and for $S$ all but one of the coordinate functions. Thus the symbols span the fiber of $\DD$ there. For type $S$ the same jet argument gives the two module equalities in~\eqref{eq:jets} on each fiber. In each instance the quotient is finitely generated, so Nakayama's lemma gives the asserted equality. Finally an element central in $P$ is killed by all the indicated $\nabla_X$ and hence is horizontal. This proves~\eqref{eq:jets}.
+\end{proof}
+
+\section{Multiplication operators and projective modules}\label{sec:operators}
+
+We now recover information about the coefficient algebra from a dense realization. We first record a consequence of the fundamental identity.
+
+\begin{lem}\label{lem:perfect}
+If $L$ is a perfect $n$-Lie algebra, then $\g=\Inn(L)$ is a perfect Lie algebra.
+\end{lem}
+
+\begin{proof}
+Fix $x_1,\ldots,x_{2m}\in L$. For a subset $S$ of $\{1,\ldots,2m\}$ let $x_S$ denote the corresponding list in increasing order. In $\g/[\g,\g]$ put
+\[
+ v_S=\sgn(S,S^c)D([x_S],x_{S^c}),\qquad |S|=n.
+\]
+Here $\sgn(S,S^c)$ is the sign of the permutation. For $|T|=m$, apply~\eqref{eq:comm} to the commutator $[D(x_T),D(x_{T^c})]$. Moving the differentiated entry to the first position and multiplying by $\sgn(T,T^c)$ gives
+\[
+ \sum_{S\supset T,\ |S|=n} v_S=0 .
+\]
+The incidence matrix of this system has full column rank. Indeed, on the real vector space with orthonormal basis indexed by all subsets, let $U$ send a subset to the sum of the subsets obtained by adding one element. Put $D_0=U^t$. On the subspace indexed by the $n$-element subsets,
+\[
+ D_0U-UD_0=(2m-2n)\id=-2\id .
+\]
+Thus $\|D_0v\|^2=\|Uv\|^2+2\|v\|^2$, and $D_0$ is injective there. Since the matrix has integer entries, it has the same rank over any field of characteristic zero. Hence every $v_S$ vanishes. The assertion follows since the brackets span $L$.
+\end{proof}
+
+\subsection{The space of \texorpdfstring{$1/n$}{1/n}-derivations}
+
+Following the use of $1/n$-derivations in~\cite{COT}, for an $n$-Lie algebra $L$ over $F$ put $\mathcal R(L)=\Der_{1/n}(L)$. Thus $T\in\End_F(L)$ belongs to $\mathcal R(L)$ if
+\begin{equation}\label{eq:delta}
+ nT[x_1,\ldots,x_n]=\sum_{j=1}^n[x_1,\ldots,Tx_j,\ldots,x_n]
+ \qquad (x_i\in L).
+\end{equation}
+For a scalar function $b$ we denote multiplication by $b$ by $M_b$. On a module of column vectors this means multiplication of all components by $b$.
+
+\begin{lem}\label{lem:delta}
+Suppose that $L$ has an $F$-linear embedding in one of the three formal models over $E$ and that the $E$-span of its image is dense. Identify $L$ with its image.
+\begin{enumerate}
+\item In $W^n$ and $\SW^n$, $\mathcal R(L)$ consists of the multiplications by formal scalar functions which preserve $L$.
+\item In $S^n$, $\mathcal R(L)=\Cent_F(L)$.
+\end{enumerate}
+In all three cases the centroid consists of the multiplications by elements of $E$ which preserve $L$.
+\end{lem}
+
+\begin{proof}
+Write $V$ for the formal model, $\g=\Inn_F(L)$ and $T\in\mathcal R(L)$. We first show that $T$ extends uniquely to a continuous $E$-linear $1/n$-derivation of $V$. For $X\in\g$, \eqref{eq:delta} gives $U_X=nTX-XT\in\g$. Expanding the right-hand side, we obtain
+\begin{equation}\label{eq:extension-delta}
+ (n-1)[X,Y]T=n(U_XY-U_YX)+XU_Y-YU_X-nU_{[X,Y]} .
+\end{equation}
+Each element of $\g$ acts on $V$ by a continuous operator, uniquely determined by its action on $L$. Indeed, any expression as a sum of inner derivations defines such an extension, and two extensions agree on a dense $E$-subspace.
+
+The operators $[X,Y]$, $X,Y\in\g$, have zero common kernel in $V$. By multilinearity and continuity, any vector in this kernel is annihilated by $[\Inn_E(V),\Inn_E(V)]$. The formal model is perfect, since a partial derivative occurs as an inner derivation and is onto by integration. Lemma~\ref{lem:perfect} now reduces the assertion to the vanishing of its center.
+
+Let $\pi:E\otimes_F L\to V$ be the natural map. The right-hand side of~\eqref{eq:extension-delta} factors through $\pi$ after scalar extension. The preceding kernel assertion gives
+$(1\otimes T)(\ker\pi)\subseteq\ker\pi$. Thus $T$ induces an $E$-linear operator on $\pi(E\otimes_F L)$. Let $V'$ be the continuous dual of $V$. Since $V=(V')^*$, the functionals $\lambda[X,Y]$ with $\lambda\in V'$ and $X,Y\in\g$ span $V'$. Otherwise they would have a nonzero common annihilator in $V$. By~\eqref{eq:extension-delta}, every continuous coordinate functional composed with the induced operator extends continuously to $V$. Extending all coordinates gives the desired continuous operator on $V$, which satisfies~\eqref{eq:delta} by density.
+
+Consider first $W^n$ and $S^n$. The following computation also applies directly to the polynomial algebras with the same brackets, with the constants factored out in type $S$. In type $W$, multiplication by any function satisfies~\eqref{eq:delta}. Indeed, in the sum over the columns of~\eqref{eq:Wform}, the terms involving a derivative of the multiplier give determinants with two equal rows. Subtracting $M_{T1}$, we may assume that $T1=0$. In type $S$ we work modulo constants. Put $r=m$ in type $W$ and $r=n$ in type $S$, and let $h_j$ represent $Tt_j$. Apply~\eqref{eq:delta} to $t_1,\ldots,t_r$, preceded by $1$ in type $W$. It follows that $c=\sum_j\partial_j h_j$ is zero in type $W$ and is a constant function in type $S$. Replacing $t_i$ by an arbitrary function in the same calculation yields
+\[
+ \partial_iT=nT\partial_i+Y_i,\qquad
+ Y_i=\sum_j(\partial_i h_j)\partial_j-c\partial_i .
+\]
+Since $[\partial_i,Y_j]=[\partial_j,Y_i]$, commuting the partial derivatives gives $Y_i\partial_j=Y_j\partial_i$. For a nonzero linear form $\ell=\sum_k a_kt_k$ the difference of these operators on $\ell^3$ is
+\[
+ 6\ell(a_jY_i\ell-a_iY_j\ell).
+\]
+This expression vanishes even in the function ring, since its constant term is zero. Taking $\ell=t_j$ and then $\ell=t_i+t_j$ for $i\ne j$ gives $Y_i=b\partial_i$ with the same $b$ for all $i$. Taking traces gives $rb=(1-r)c$. Consequently, for $R=T$ in type $W$ and $R=T-(c/n)\id$ in type $S$ we have
+\[
+ \partial_i R=nR\partial_i.
+\]
+Moreover, $Rt_j$ is constant in type $W$ and is the zero class in type $S$.
+
+Let $q=t_1^2/2$. Up to sign, $X=t_1\partial_2$ is obtained by fixing $q,t_3,\ldots,t_r$ and, in type $W$, the additional entry $1$. The formula for $\partial_i R$ shows that $Rq$ has an affine linear representative. In $U=nRX-XR$ only the replacement of $q$ in the fixed list can contribute. Thus $U$ is a constant vector field. We obtain
+\[
+ (1-n)U\partial_k=\partial_k U-nU\partial_k
+ =n^2R[\partial_k,X]-[\partial_k,X]R .
+\]
+Taking $k=2$ first gives $U=0$, and taking $k=1$ then gives $n(n-1)R\partial_2=0$. Both steps use the surjectivity of $\partial_2$. This proves $R=0$.
+
+For $\SW^n$ write $\partial=\partial_t$. If $U$ is the matrix whose columns are the fixed entries, expansion of~\eqref{eq:SWform} gives
+\begin{equation}\label{eq:matrixSW}
+ T_U=(\det U)\partial-U'\operatorname{adj}(U).
+\end{equation}
+In particular every inner derivation has the form $f\partial+A$ with $\tr A=-f'$. The identity matrix gives $\partial$. Replacing column $j$ of the identity matrix by $a e_i$, $i\ne j$, gives $-a'E_{ij}$. By integration and commutation the inner derivations contain all traceless matrix functions. Choose a constant traceless diagonal matrix $H$ with diagonal entries $d_i$ such that $nd_j-d_i\ne0$ for all $i,j$. This is possible since $m\geq2$ and the field is infinite. The $(i,j)$ entry of $nTH-HT$ is $(nd_j-d_i)T_{ij}$. Thus each $T_{ij}$ is a differential operator of order at most one. Write $T=A_1\partial+A_0$. In $nT\partial-\partial T$ the second order coefficient is $(n-1)A_1$, so $A_1=0$. Its first order coefficient $(n-1)A_0$ is scalar. This gives the asserted form of $T$. Conversely, scalar multiplications satisfy~\eqref{eq:delta} by the cofactor relation $\sum_j(-1)^{n+j}\det(v_{\widehat j})v_j=0$.
+
+Finally every centroid element satisfies~\eqref{eq:delta}. In types $W$ and $\SW$ its extension commutes with all inner derivations by density, in particular with each translation. Hence the multiplying function is constant. Constant multiplications preserving $L$ belong to the centroid in every case.
+\end{proof}
+
+It follows that a simple $L$ admitting any of these three dense realizations is infinite-dimensional over its centroid. Otherwise the $E$-span of $L$ in the formal model would be finite-dimensional and closed.
+
+\subsection{A bounded denominator argument}
+
+We need a criterion for finite generation and projectivity which applies to coefficient algebras without a Noetherian hypothesis. Let $B$ be a commutative unital $F$-domain and $K=\Frac B$. For $s\geq1$ let $M$ be a $B$-submodule of $K^s$ satisfying
+\begin{equation}\label{eq:bounded}
+ B^s\subseteq M\subseteq h^{-1}B^s,\qquad 0\ne h\in B.
+\end{equation}
+Let $\mathcal T$ be a family of $F$-linear operators on $M$ such that for each $T\in\mathcal T$ there exists $X\in\Der_F(B)$ with
+\[
+ T(bv)=bT(v)+X(b)v\qquad(b\in B,\ v\in M).
+\]
+We call $X$ the symbol of $T$. An ideal of $B$ is called stable if it is invariant under all these symbols.
+
+\begin{lem}\label{lem:bounded}
+Suppose that $JM=M$ for every nonzero stable ideal $J$ of $B$. Assume that there exist $u_1,\ldots,u_p\in M$ and an integer $l\geq0$ such that the vectors $T_1\cdots T_j u_i$ with $T_k\in\mathcal T$ and $0\leq j\leq l$ generate $M$ over $B$. Then $B$ has no nonzero proper stable ideals and $M$ is finitely generated projective of rank $s$.
+\end{lem}
+
+\begin{proof}
+Let $N$ be the $B$-submodule of $K$ generated by the determinants of $s$ columns in $M$, and let $N^{-1}=\{q\in K\mid qN\subseteq B\}$. By~\eqref{eq:bounded}, $1\in N$ and $h^s\in N^{-1}$. Thus $J=NN^{-1}$ is a nonzero ideal of $B$.
+
+Extend $X$ to $K$ by the quotient rule and let it act componentwise. Applying $T$ to the standard basis and clearing denominators gives $T=X+A$ on $M$, with $A\in M_s(K)$. Differentiating determinants gives $(X+\tr A)N\subseteq N$. For $q\in N^{-1}$ and $z\in N$ we have
+\[
+ ((X-\tr A)q)z=X(qz)-q(X+\tr A)z\in B .
+\]
+Thus $(X-\tr A)N^{-1}\subseteq N^{-1}$ and $J$ is stable.
+
+Since $J^{l+1}M=M$, we may choose a finitely generated ideal $I\subseteq J$ such that all $u_i$ lie in $I^{l+1}M$. Indeed, collect the factors from $J$ in finite expressions for these vectors. Each $T$ carries $I^kM$ into $I^{k-1}M$ for $k\geq1$. Hence $M=IM$. Expanding a determinant in one column gives $N=IN$, since $s\geq1$. It follows that $J=IJ\subseteq I$. Thus $J=I$ is a nonzero finitely generated idempotent ideal. If $J$ were proper, localization at a maximal ideal containing $J$ and Nakayama's lemma would give a zero localization of $J$, contrary to the fact that $B$ is a domain. Hence $J=B$.
+
+Write $1=\sum_\nu q_\nu\det(v_{\nu1},\ldots,v_{\nu s})$ with $q_\nu\in N^{-1}$ and $v_{\nu i}\in M$. By the adjugate identity, for each $x\in M$,
+\[
+ x=\sum_{\nu,i} q_\nu \det(v_{\nu1},\ldots,v_{\nu,i-1},x,
+                 v_{\nu,i+1},\ldots,v_{\nu s})\,v_{\nu i}.
+\]
+The coefficients are $B$-valued linear forms in $x$, giving a finite dual basis. For every nonzero stable ideal $J_1$, $M=J_1M$ implies $N=J_1N$ and hence $B=NN^{-1}=J_1$. This proves the lemma.
+\end{proof}
+
+\begin{lem}\label{lem:distribution}
+Let $\DD\subseteq\Der_F(B)$ be a $B$-submodule closed under commutators. Suppose that $B$ is $\DD$-simple and $\dim_K K\DD=r$ is finite and positive. Then $\DD$ is finitely generated projective, and the forms $\df b$, $b\in B$, generate $\DD^*=\Hom_B(\DD,B)$.
+\end{lem}
+
+\begin{proof}
+The determinants $\det(X_i b_j)_{i,j=1}^r$, $X_i\in\DD$, $b_j\in B$, generate a nonzero ideal since evaluation on $B$ separates $K\DD$. The formula $Y(X_i b_j)=[Y,X_i]b_j+X_i(Yb_j)$ shows that this ideal is $\DD$-stable. Consequently finitely many of these determinants generate the unit ideal. For each nonzero determinant $\Delta$, Cramer's rule expresses $\Delta X$ for $X\in\DD$ as a linear combination of $X_1,\ldots,X_r$ with coefficients given by $B$-linear combinations of $\df b_j(X)$. Combining these formulas with an expression for $1$ in the ideal gives a finite dual basis whose functionals lie in the $B$-span of $\df B$.
+\end{proof}
+
+\section{The algebras of types \texorpdfstring{$W$ and $\SW$}{W and SW}}\label{sec:wronskian}
+
+Suppose that $L$ has a dense realization in $W^n$ or $\SW^n$. By Lemma~\ref{lem:delta} we can identify $B=\mathcal R(L)$ with a unital subalgebra of the ring of scalar functions in the model. We write $K=\Frac B$ and denote the fraction field of the formal power series ring by $Q$. For each $T\in\g=\Inn_F(L)$ the first order part of its extension is a vector field $X$ acting on all components. The relation
+\begin{equation}\label{eq:symbol-action}
+ [T,M_b]=M_{X(b)}\qquad (b\in B)
+\end{equation}
+shows that $X$ preserves $B$. Let $\DD$ be the $B$-span in $\Der_F(B)$ of these restrictions. It is closed under commutators, since the symbol of a commutator is the commutator of the symbols.
+
+If $L$ is simple, then $JL$ is a nonzero ideal of $L$ for any nonzero $\DD$-stable ideal $J$ of $B$. It follows that $JL=L$. By Lemma~\ref{lem:finite}, finitely many $u_i\in L$ satisfy $L=\sum_i\g u_i$. In order to apply Lemma~\ref{lem:bounded}, it remains to find a basis over the fraction field in which~\eqref{eq:bounded} holds. We do this separately for the two models.
+
+Conversely, if we start with data of either type, the given coefficient algebra $B$ is precisely $\mathcal R(M)$, even before simplicity is proved. Indeed, apply Lemmas~\ref{lem:jets} and~\ref{lem:delta} at the zero prime. A formal scalar preserving $M$ belongs to the image of $K$ in $Q$, as one sees by writing its action on one vector of a $K$-basis taken from $M$. The Taylor map and the invertible change of frame preserve independence of this basis over $Q$. In each local free basis preservation of $M$ implies membership in the local ring. Intersecting these rings gives $B$. The reverse inclusion follows directly from the formulas for the brackets.
+
+Let $\A$ denote the unital associative algebra generated by the inner derivations on the algebra under consideration. For later use, set
+\[
+ J_{\A}=\{b\in B\mid M_{ab}\in\A\text{ for every }a\in B\}.
+\]
+This is a $\DD$-stable ideal of $B$, since
+$M_{aX(b)}=[T,M_{ab}]-M_{X(a)b}$ for $b\in J_{\A}$ and $T$ with symbol $X$. Thus, if $B$ is $\DD$-simple and $J_{\A}\ne0$, every $M_a$, $a\in B$, belongs to $\A$. Each ideal $I$ of the $n$-Lie algebra is then a $B$-submodule of $M$. If $KI=KM$, the ideal
+\[
+ \{b\in B\mid bM\subseteq I\}
+\]
+is nonzero by finite generation of $M$ and is stable by~\eqref{eq:symbol-action}. Hence $I=M$.
+
+\subsection{The Wronskian bracket}
+
+In $W^n$ put $j(f)=(f,\partial_1 f,\ldots,\partial_m f)^t$. For $u=(u_1,\ldots,u_m)$ write $T_u=D(u_1,\ldots,u_m)$. Expansion in the last column of~\eqref{eq:Wform} gives
+\begin{equation}\label{eq:divW}
+ T_u=b_u+X_u,\qquad X_u=\sum_{i=1}^m X_u^i\partial_i,\qquad
+ \Div X_u=-m b_u .
+\end{equation}
+Indeed, upon differentiating the cofactors, the terms with a second derivative cancel in pairs. Differentiating the row of function values gives $-b_u$ in each of the $m$ summands of the divergence.
+
+\begin{lem}\label{lem:Wmult}
+For a dense realization of $L$ in $W^n$, the $E$-span of the scalar functions $b$ for which $M_b\in\A$ is dense in $E[[t_1,\ldots,t_m]]$.
+\end{lem}
+
+\begin{proof}
+For $f_0,\ldots,f_n\in L$ put
+\[
+ h_i=(-1)^i[f_0,\ldots,\widehat f_i,\ldots,f_n],\qquad
+ R=\sum_{i=0}^n f_i\odot h_i=\sum_a u_a\otimes v_a ,
+\]
+where $x\odot y=(x\otimes y+y\otimes x)/2$. The cofactor relation $\sum_i h_i j(f_i)=0$ and its first derivatives give
+\[
+ C_R=\sum_a j(u_a)j(v_a)^t=
+ \begin{pmatrix}0&0\\0&H\end{pmatrix},
+ \qquad H_{rs}=-\sum_i h_i\partial_r\partial_s f_i .
+\]
+For an ordered $m$-tuple of indices $\lambda=(a_1,\ldots,a_m)$, put $u_\lambda=(u_{a_1},\ldots,u_{a_m})$ and define $v_\lambda$ in the same way. We claim that
+\begin{equation}\label{eq:multW}
+ \sum_\lambda T_{u_\lambda}T_{v_\lambda}=(m+1)!\,M_{\det H}.
+\end{equation}
+Write $z_u=(b_u,X_u^1,\ldots,X_u^m)$ and number the rows and columns of $C_R$ from $0$ to $m$. The cofactor formula and the Cauchy--Binet identity give
+\[
+ \sum_\lambda z_{u_\lambda,r} z_{v_\lambda,s}
+   =(-1)^{r+s}m!\det (C_R)_{\widehat r,\widehat s}.
+\]
+Here the sum is over ordered tuples, accounting for the factor $m!$. The right-hand side vanishes unless $r=s=0$, in which case it is $m!\det H$. In particular $\sum_\lambda X_{u_\lambda}^i z_{v_\lambda,s}=0$. Applying $\partial_i$, summing over $i$ and using~\eqref{eq:divW} yields
+\[
+ \sum_\lambda X_{u_\lambda}(z_{v_\lambda,s})
+     =m\sum_\lambda b_{u_\lambda}z_{v_\lambda,s}.
+\]
+The preceding two equalities give~\eqref{eq:multW} by the product rule.
+
+For the formal inputs $(1,t_1,\ldots,t_m,q)$ we obtain
+$H=(-1)^{n+1}\operatorname{Hess}q$. Replace $q$ by $\sum_{i=2}^m t_i^2/2+zq$. The coefficient of $z$ in $\det H$ is $(-1)^{(n+1)m}\partial_1^2q$, which ranges over all formal series. Coefficient extraction here is finite interpolation. More explicitly, at every fixed order the expression for $\det H$ is polynomial in finitely many input coefficients. By polarization over $F$ and density, the values on arbitrary formal inputs at that order belong to the $E$-span of the values on $L$. This proves the assertion.
+\end{proof}
+
+\begin{thm}\label{thm:W}
+Every simple $L$ with a dense realization in $W^n$ arises from data of type $W$. Conversely, every such datum gives an infinite-dimensional simple $n$-Lie algebra. The coefficient algebra, the module, the module of derivations and the isomorphism $\alpha$ are recovered from the bracket, up to equivalence of the data.
+\end{thm}
+
+\begin{proof}
+Suppose first that $L$ is simple. For $a_1,\ldots,a_m\in B$ write
+$J(a)=\det(\partial_i a_j)$. By Lemma~\ref{lem:Wmult} we can choose the $a_j$ with $J(a)\ne0$. For any $f=(f_1,\ldots,f_m)\in L^m$, the symbol $X_f$ of $T_f$ satisfies
+\[
+ X_f(a_1)=
+ \det\left(j(f_1),\ldots,j(f_m),(0,\partial_1 a_1,\ldots,\partial_m a_1)^t\right)
+ \in B.
+\]
+For $i=2,\ldots,m$ apply successively the operation $\Delta_i$ which replaces $f_i$ by $a_i f_i$ and subtracts $a_i$ times the original expression. This replaces column $i$ by $f_i(0,\partial_1 a_i,\ldots,\partial_m a_i)^t$. Hence
+\begin{equation}\label{eq:alphaW}
+ (-1)^{m-1}\Delta_2\cdots\Delta_m X_f(a_1)
+       =J(a) f_1\cdots f_m \in B .
+\end{equation}
+This identity holds for all $a_j\in B$.
+
+Fix $0\ne e\in L$ and put $h=J(a)e^m\ne0$. By~\eqref{eq:alphaW}, $h\in B$ and
+$B\subseteq e^{-1}L\subseteq h^{-1}B$. The operators $e^{-1}T(e\,\cdot)$ have the same symbols on $B$ as $T$. By Lemma~\ref{lem:bounded}, $B$ is $\DD$-simple and $M=L$, with its original $B$-action, is an invertible $B$-module.
+
+The fields $X_f$ span the $m$ coordinate directions over $Q$. This follows by taking first jets in the determinant defining $X_f$ and using density. Evaluation on $a_1,\ldots,a_m$ preserves their rank since $J(a)\ne0$. The resulting rows lie in $B^m$, so their rank over $K$ is also $m$. Moreover, any relation over $K$ between the rows holds between the corresponding formal fields. It follows that $\DD$ has rank $m$ and is finitely generated projective by Lemma~\ref{lem:distribution}.
+
+Over $K$ take the basis $Y_i$ of $K\DD$ dual to $\df a_i$, and set
+\[
+ \alpha_K(e^{\otimes m})=h\,Y_1\wedge\cdots\wedge Y_m .
+\]
+Writing the inputs as $eg_j$, $g_j\in K$, the determinant in the formal model has common factor $e^n$, since the derivatives of $e$ can be eliminated using its first row. Changing the coordinate derivatives to $Y_i$ contributes $J(a)$. This gives~\eqref{eq:Wform} in the frame $e$. For any $b_1,\ldots,b_m\in B$ one has
+\[
+ \alpha_K(f_1\otimes\cdots\otimes f_m)(\df b_1,\ldots,\df b_m)
+      =J(b) f_1\cdots f_m .
+\]
+By~\eqref{eq:alphaW} these values belong to $B$. As $\df B$ generates $\DD^*$, $\alpha_K$ restricts to a map $\alpha:M^{\otimes m}\to\det\DD$. In a local frame, every symbol of an inner derivation has coefficients divisible by the local coefficient of $\alpha$ in~\eqref{eq:Wform}. These symbols generate $\DD$. Thus this coefficient is a unit at every maximal ideal, proving that $\alpha$ is an isomorphism.
+
+Conversely, let data of type $W$ be given. By Lemma~\ref{lem:jets}, $M$ has a dense realization in $W^n$. The bracket is nonzero and the space is infinite-dimensional. By Lemma~\ref{lem:Wmult} and its proof some $b=\det H$ is nonzero. As established at the beginning of this section, $b\in B$. Multiplying all the $f_i$ by $a\in B$ multiplies $H$ by $a^{n+1}$. Indeed, $-H_{rs}$ is the determinant with first row $(\partial_r\partial_s f_i)_i$ followed by the rows of function values and first derivatives. The product rule effects a triangular row transformation with every diagonal entry equal to $a$. Taking $a=1+zc$ for $c\in B$ and extracting the coefficient of $z$ in~\eqref{eq:multW} now gives $M_{cb}\in\A$. Hence $0\ne b\in J_{\A}$, and every ideal is a $B$-submodule. Every nonzero submodule of an invertible module over a domain has full rank. The argument at the beginning of this section proves simplicity.
+
+Finally, the symbols recover $\DD$ by Lemma~\ref{lem:jets}. Applied in a local frame to~\eqref{eq:Wform}, the left-hand side of~\eqref{eq:alphaW} gives the evaluation of the original $\alpha(f_1\otimes\cdots\otimes f_m)$ on $\df a_1,\ldots,\df a_m$. Thus the recovered tensor is the given one. All operations on that side of~\eqref{eq:alphaW} are preserved by any isomorphism of the abstract brackets.
+\end{proof}
+
+\subsection{The bracket on a module of rank \texorpdfstring{$m$}{m}}
+
+We give a different construction of scalar functions for the formal algebra $\SW^n$. We use the fact that for every $d\geq1$ there exists a multilinear central polynomial for $M_d$ over $F$ with a nonzero value. This follows from Formanek's theorem~\cite{Form} by taking a nonzero multihomogeneous component and polarizing in characteristic zero. The centrality identities continue to hold over commutative $F$-algebras, since they are polynomial identities in the entries of the matrices and $F$ is infinite.
+
+\begin{lem}\label{lem:SWmult}
+If $L$ has a dense realization in $\SW^n$, the $E$-span of the scalar functions $b$ for which $M_b\in\A$ is dense in $E[[t]]$.
+\end{lem}
+
+\begin{proof}
+For $X_1,\ldots,X_4,Y\in\g$ consider the inner derivation
+\[
+ P(X_1,\ldots,X_4,Y)=
+ \sum_{\pi\in\mathfrak S_4}\sgn(\pi)
+   \ad X_{\pi(1)}\cdots\ad X_{\pi(4)}Y .
+\]
+Its symbol as a formal vector field is zero. Indeed, the symbol map is a Lie homomorphism to the vector fields in one variable. For these fields the coefficient of each term in the expansion contains four derivatives altogether, distributed among the five functions. The four alternating arguments must be differentiated to distinct orders in a surviving term, requiring at least $0+1+2+3=6$ derivatives. By~\eqref{eq:matrixSW}, the values of $P$ are therefore traceless matrix functions.
+
+In the full formal model we have $\partial$ and all traceless matrix functions by the proof of Lemma~\ref{lem:delta}. We also have $t\partial-\id/m$, by using $U=\operatorname{diag}(t,1,\ldots,1)$ in~\eqref{eq:matrixSW} and adding a traceless constant matrix. Choose constant traceless matrices $H_1,H_2$. Each of the first two operators commutes with both matrices. Expanding the alternating sum gives
+\[
+ P(\partial,t\partial-\id/m,H_1,H_2,Y)
+       =2(\ad\partial)(\ad[H_1,H_2])Y.
+\]
+For traceless matrix functions $Y$ the right-hand side is $2[[H_1,H_2],Y']$. Its values span all traceless matrix functions by integration and the perfectness of $\mathfrak{sl}_m(E)$. Products of traceless matrix functions span $M_m(E[[t]])$, as is seen on matrix units. Thus by density the $E$-span of products of values of $P$ on $\g$ is dense in this matrix algebra.
+
+Evaluate a multilinear central polynomial for $M_m$ on these products. The resulting scalar multiplications lie in $\A$. In the formal model a nonzero value on constant matrices can be normalized to the identity. Multiplying one of these matrices by an arbitrary scalar function then gives that function times the identity. By multilinearity and density we obtain the assertion.
+\end{proof}
+
+\begin{thm}\label{thm:SW}
+Every simple $L$ with a dense realization in $\SW^n$ arises from data of type $\SW$. Conversely, every such datum gives an infinite-dimensional simple $n$-Lie algebra. The data are recovered from the bracket up to equivalence.
+\end{thm}
+
+\begin{proof}
+Suppose first that $L$ is simple. Choose a matrix $U$ with columns in $L$ and nonzero determinant, using density. By Lemma~\ref{lem:SWmult} we can choose $a\in B$ such that $a'\ne0$. Equations~\eqref{eq:symbol-action} and~\eqref{eq:matrixSW} give $\gamma=(\det U)a'\in B$. The same assertion holds with any column of $U$ replaced by any element of $L$. Cramer's rule gives
+\[
+ B^m\subseteq U^{-1}L\subseteq\gamma^{-1}B^m .
+\]
+Transferring $T$ to $U^{-1}T(U\,\cdot)$ leaves its symbol on $B$ unchanged. Every symbol is a $K$-multiple of that of $T_U$, since the quotient of the two vector fields is obtained by evaluating both on $a$. Lemmas~\ref{lem:bounded} and~\ref{lem:distribution} show that $B$ is $\DD$-simple and $M=L$ and $\DD$ are finitely generated projective of ranks $m$ and $1$, respectively.
+
+The symbol of $D(v_1,\ldots,v_m)$ is alternating and $B$-multilinear in the entries by~\eqref{eq:matrixSW}. Hence it defines a surjection
+\[
+ \alpha:\det M\longrightarrow\DD .
+\]
+This is an isomorphism of invertible modules. In a basis over $K$ the derivatives of the change of basis matrix cancel by the cofactor relation in the proof of Lemma~\ref{lem:delta}. The resulting formula is~\eqref{eq:SWform} with the derivation given by $\alpha$ on the exterior product of the basis.
+
+Conversely, data of type $\SW$ give a dense realization by Lemma~\ref{lem:jets}, so the bracket is nonzero and the space is infinite-dimensional. Let $T\in\g$ have symbol $X$. For each $a\in B$ we have
+\[
+ T_a=aT+\lambda X(a)\id\in\g,\qquad \lambda=-1/m .
+\]
+For a basic inner derivation this follows by multiplying the fixed entries by $1+za$ and taking the coefficient of $z$ divided by $m$ in~\eqref{eq:matrixSW}, written in a local basis. The result for general $T$ follows by linearity. The product rule yields
+\[
+ 2T_a^2-T_{a^2}T-TT_{a^2}
+    =2\lambda(\lambda-1)X(a)^2\id .
+\]
+Replacing $T$ by $T_b$ replaces its symbol by $bX$. Since squares span $B$ over $F$, every multiple of $X(a)^2$ by an element of $B$ acts by an operator in $\A$. As the symbols span $\DD$ over $B$, we can choose $X,a$ with $X(a)\ne0$. Thus $J_{\A}\ne0$ and every ideal $I$ is a $B$-submodule.
+
+Suppose that $I\ne0$. Choose a $K$-basis $e_1,\ldots,e_m$ of $KM$ in $M$, and put $\delta=\alpha(e_1\wedge\cdots\wedge e_m)$. Take $a\in B$ with $\delta(a)\ne0$. For $i\ne j$ replace $e_j$ in the fixed list by $ae_i$. In this basis the resulting operator has zero symbol and is $-\delta(a)E_{ij}$ by~\eqref{eq:matrixSW}. Thus $KI$ is invariant under all off-diagonal matrix units, which implies $KI=KM$. The stable ideal argument at the beginning of the section gives $I=M$. Finally $\mathcal R(M)$ recovers $B$, the symbols span the original $\DD$ by Lemma~\ref{lem:jets}, and the symbol of each basic inner derivation recovers the value of $\alpha$ on the corresponding exterior product.
+\end{proof}
+
+\section{Symmetric tensors associated with the Jacobian bracket}\label{sec:tensor}
+
+In the Jacobian case, multiplication by a function need not be well defined modulo the constants. We shall recover the coefficient ring from a quotient of $\Sym_F^2 L$. We first show that this quotient and a sufficiently large ring of operators on it can be defined in terms of the bracket.
+
+Put $O=E[[t_1,\ldots,t_n]]$ and $Q=\Frac O$. In this section, $L$ is an $F$-subalgebra of $\JJ_n(E)$ whose $E$-span is dense. We write $f$ for a representative in $O$ of $\bar f\in L$, omitting the bar whenever the expression is independent of the choice of representatives. Put
+\[
+ P=\Span_F\{\Jac(f_1,\ldots,f_n)\mid \bar f_i\in L\}\subseteq O.
+\]
+Thus $P$ consists of linear combinations of actual determinants, including their constant terms. Its $E$-span is dense in $O$, since every formal series is a Jacobian by termwise integration. If $L$ is perfect, then $P$ maps onto $L$ and
+\begin{equation}\label{eq:Slift}
+ P=[P,\ldots,P]=\g P,\qquad \g=\Inn_F(L).
+\end{equation}
+Indeed, all arguments of a determinant can then be lifted to $P$. We identify $\g$ with the corresponding Lie algebra of divergence-free vector fields. This identification is faithful. A field inducing zero on $L$ takes all of $O$ into $E$ by density, and testing it on $t_i$ and $t_i^2$ gives zero for every coefficient.
+
+\subsection{A quotient of the symmetric square}
+
+Write $\df f$ for the formal differential of $f$, and put
+\[
+ \HH=\Span_F\{\df f\odot\df g\mid\bar f,\bar g\in L\}
+       \subseteq\Sym_Q^2((Q^n)^*).
+\]
+Here $a\odot b=(a\otimes b+b\otimes a)/2$. The natural map $\Sym_F^2L\to\HH$ intertwines the action of $\g$ with the Lie derivative $\mathcal L_X$, since $\mathcal L_X\df f=\df(Xf)$.
+
+\begin{lem}\label{lem:kernelH}
+The kernel of this map consists of the elements $\sum_i f_i\odot g_i$ satisfying
+\begin{equation}\label{eq:kernelH}
+ \sum_i\big(D(f_i,A)D(g_i,A)+D(g_i,A)D(f_i,A)\big)=0
+ \quad\text{in }\End_F(L)
+\end{equation}
+for every list $A$ of $n-2$ elements of $L$.
+\end{lem}
+
+\begin{proof}
+For divergence-free fields $X,Y$ we have
+\begin{equation}\label{eq:divH}
+ \Div\big((X\odot Y)^\sharp\df f\big)=\tfrac12(XY+YX)f,
+\end{equation}
+where the superscript $\sharp$ denotes contraction in one argument. The map $\df f\mapsto D(f,A)$ is the restriction of a $Q$-linear cofactor map. Applying its symmetric square to a relation among the differentials and using~\eqref{eq:divH} gives~\eqref{eq:kernelH}.
+
+Conversely, polarizing in the entries of $A$ and using density, we obtain~\eqref{eq:kernelH} for arbitrary formal arguments modulo constants. For fixed $A$, the operator on the left takes values in $E$ on all of $O$. Its symbol of order two is zero, since composition on the left with $\partial_{t_1}$ gives the zero operator and multiplies this symbol by the first symbol variable. One can check the vanishing of the coefficients of a zero differential operator by applying it to $\exp(\sum_i a_i t_i)$ for all $a_i\in E$.
+Evaluating the symbol at a constant covector $\xi$, we get
+\[
+ \sum_i (\df f_i\odot\df g_i)(w,w)=0,\qquad
+ \eta(w)=\det(\eta,\df A,\xi).
+\]
+Here $\df A$ denotes the list of differentials of the entries of $A$. Taking linear functions for these entries and varying $\xi$ gives every constant vector $w$. This proves the assertion.
+\end{proof}
+
+\subsection{Operators on symmetric tensors}
+
+For $f_0,\ldots,f_n\in L$, put
+\[
+ h_i=(-1)^i\Jac(f_0,\ldots,\widehat f_i,\ldots,f_n),\qquad
+ R=\sum_{i=0}^n(f_i\otimes h_i-h_i\otimes f_i)=\sum_a p_a\otimes q_a .
+\]
+In $R$ we take the classes of the functions, so $R\in L\otimes_F L$ is defined by the bracket. Taking the exterior derivative of $\sum_i h_i\df f_i=0$ gives the first identity below. Differentiating it in coordinates and using the skew-symmetry of $R$ gives the second.
+\begin{equation}\label{eq:Rtensor}
+ \sum_a\df p_a\otimes\df q_a=0,\qquad
+ T_R:=\sum_a\operatorname{Hess}(p_a)\otimes\df q_a
+       \in\Sym^3_Q((Q^n)^*).
+\end{equation}
+In fact, $(T_R)_{ijk}=\sum_a(\partial_i\partial_j p_a)\partial_kq_a$ is symmetric in $i,j$, and differentiating $\sum_a\partial_jp_a\,\partial_kq_a=0$ shows that $(T_R)_{ijk}=(T_R)_{ikj}$. In the full formal algebra the list $(t_1,\ldots,t_n,q)$ gives $T_R=(-1)^n\df^3 q$, where $\df^3 q$ denotes the array of third partial derivatives.
+
+For a second tensor $R'=\sum_b r_b\otimes s_b$ of the same form and a list $A$ of $n-3$ elements of $L$, define
+\begin{equation}\label{eq:matU}
+ U(R,R',A)=\sum_{a,b}\mathcal L_{X_{ab}}\mathcal L_{Y_{ab}},\qquad
+ X_{ab}=D(p_a,r_b,A),\quad Y_{ab}=D(q_a,s_b,A).
+\end{equation}
+The list $A$ is empty when $n=3$. Lemma~\ref{lem:kernelH} shows that these operators on $\HH$ are defined intrinsically.
+
+\begin{lem}\label{lem:rankoneS}
+Each operator in~\eqref{eq:matU} is given by a matrix over $O$. Its entries depend bilinearly on $T_R,T_{R'}$ for fixed $\df A$. In particular, if $T_R=u^{\otimes3}$ and $T_{R'}=v^{\otimes3}$, then
+\begin{equation}\label{eq:rankoneS}
+ U(R,R',A)H=-4H(w,w)\,u\odot v,\qquad
+ \eta(w)=\det(u,v,\df A,\eta).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Suppress the subscripts $a,b$ and sum over both of them. By~\eqref{eq:Rtensor},
+\[
+ \sum X^iY^j=\sum X^i\partial_kY^j
+             =\sum(\partial_kX^i)Y^j=0.
+\]
+Indeed, in each term at least one of the two pairs of differentials coming from $R,R'$ is left undifferentiated. In particular $\sum XY=0$ on functions. On $\df f\odot\df g$, the only remaining terms of~\eqref{eq:matU} are
+\[
+ \sum\big(\df(Xf)\odot\df(Yg)+\df(Yf)\odot\df(Xg)\big).
+\]
+All terms involving second derivatives of $f$ or $g$ vanish by the preceding identities. In $\sum(\partial_i X^k)(\partial_j Y^\ell)$, one derivative must fall on the pair from $R$ and the other on the pair from $R'$. Since
+\[
+ \sum_a\partial_k p_a\,\partial_i\partial_j q_a=-(T_R)_{ijk},
+\]
+the two surviving terms are bilinear in the two cubic tensors. For the pure powers in the statement their sum is
+\[
+ \sum(\partial_iX^k)(\partial_jY^\ell)
+           =-(u_i v_j+v_i u_j)w^k w^\ell .
+\]
+Substituting in the two symmetric products gives~\eqref{eq:rankoneS}.
+\end{proof}
+
+\begin{prop}\label{prop:symbolS}
+Let $\UU$ be the associative $F$-algebra generated by the operators~\eqref{eq:matU} on $\HH$, without adjoining the identity. Then
+\[
+ C_0=F\id+Z(\UU)
+\]
+is a commutative domain of scalar matrices over $O$. It is stable under $\g$, and the $Q$-span of $\df C_0$ is $(Q^n)^*$.
+\end{prop}
+
+\begin{proof}
+Put $d=n(n+1)/2$. The $Q$-span of $\HH$ is the full symmetric square, as follows by prescribing first jets after taking the $E$-span. Thus the representing matrices act faithfully. We claim that $\UU$ spans $M_d(Q)$ over $Q$.
+
+First take the inputs in the full formal algebra. Cubic homogeneous polynomials give all the required constant cubic tensors. If $u,v$ are independent constant covectors annihilating a nonzero vector $w$, then~\eqref{eq:rankoneS} realizes the line of the rank one operator
+\[
+ H\longmapsto H(w,w)\,u\odot v.
+\]
+Indeed, we may complete $u,v$ to a basis of the annihilator of $w$. For $n=3$, $u,v$ already determine the line of $w$.
+
+Given two such operators with parameters $(u_i,v_i,w_i)$, $i=1,2$, choose $w$ outside $Ew_1$ and outside the kernels of $u_2,v_2$. Choose independent $u,v$ in the annihilator of $w$ with $u(w_1)v(w_1)\ne0$. Inserting the operator with parameters $(u,v,w)$ between the first and the second gives a nonzero multiple of
+\[
+ H\longmapsto H(w_2,w_2)\,u_1\odot v_1 .
+\]
+The vectors $u_1\odot v_1$ with independent factors span the symmetric square, and the functionals $H\mapsto H(w_2,w_2)$ span its dual. Hence the products span all constant matrices. By polarization and density, the constant terms of the matrices in $\UU$ span $M_d(E)$ over $E$. Taking $d^2$ matrices with linearly independent constant terms proves the claim.
+
+It follows that every central element of $\UU$ is scalar. By the fundamental identity, commuting $\mathcal L_T$ with~\eqref{eq:matU} amounts to applying $T\in\g$ to each argument in turn and summing. For repeated arguments use polarization, or take the coefficient of the linear term upon replacing each input $a$ by $a+sTa$. Thus $[\mathcal L_T,\UU]\subseteq\UU$ and $[\mathcal L_T,Z(\UU)]\subseteq Z(\UU)$. The commutator with a scalar matrix $b\id$ is $T(b)\id$.
+
+Choose a multilinear central polynomial for $M_d$ over $F$ which is not a polynomial identity~\cite{Form}. By the preceding spanning argument, in the full model we can evaluate it on products of the operators~\eqref{eq:rankoneS} to obtain a nonzero constant scalar matrix. In one factor of one product replace $u^{\otimes3}$ by $(\sum_i u_i t_i)u^{\otimes3}$, using a homogeneous polynomial of degree four in place of a cubic. The new value is the former value times $\sum_i u_i t_i$. Linear changes of variables of determinant one preserve the Jacobian bracket and give linear functions spanning all first-order terms. By polarization over $F$ and density, the first jets of these evaluations lie in the $E$-span of the first jets of evaluations of the same polynomial on elements of $\UU$. Each of the latter evaluations belongs to $Z(\UU)$. Hence the differentials of elements of $C_0$ have rank $n$ over $Q$.
+\end{proof}
+
+\section{The algebras of type \texorpdfstring{$S$}{S}}\label{sec:jacobian}
+
+Retain the notation of Section~\ref{sec:tensor}. We first assume that $L$ is simple. The field $K=\Frac C_0$ and the action of $\g$ on $K$ can be recovered from $L$ by Proposition~\ref{prop:symbolS} and the formula
+\[
+ [\mathcal L_X,b\id]=X(b)\id .
+\]
+Since $\df C_0$ has full rank, this action is faithful.
+
+\subsection{The coefficient ring and the line module}
+
+Choose $x_1,\ldots,x_n\in L$ such that
+\[
+ p_0=\Jac(x_1,\ldots,x_n)\ne0,\qquad
+ X_i f=\Jac(x_1,\ldots,x_{i-1},f,x_{i+1},\ldots,x_n).
+\]
+Such a choice is possible by density. The condition on $p_0$ is equivalent to the independence of $X_1,\ldots,X_n$ over $K$ as derivations of $K$. Indeed, their coefficient matrix in the formal coordinates is the adjugate of $(\partial_i x_j)$. Evaluating the fields on $a_1,\ldots,a_n\in C_0$ whose differentials form a $Q$-basis preserves the rank and gives a matrix with entries in $K$. In particular, setting $h=\det(X_i a_j)$, we have $h\ne0$, and the coefficients of every $X\in\g$ in the basis $X_i$ belong to $h^{-1}C_0$ by Cramer's rule.
+
+For $x\in L$, write $\df x=\sum_i r_i(x)\df x_i$. In the formal fraction field we have $r_i(x)=X_i x/p_0$. To compute $r_i(x)$ from $L$, take $j\ne i$ and replace the fixed input $x_i$ in $X_j$ by $x$. The resulting field is
+\[
+ r_i(x)X_j-r_j(x)X_i.
+\]
+Thus $r_i(x)$ is the $j$th coefficient of a known field acting on $K$. In particular,
+\begin{equation}\label{eq:ratS}
+ r_i(x)\in h^{-1}C_0,\qquad
+ \frac{\Jac(y_1,\ldots,y_n)}{p_0}
+    =\det\big(r_i(y_j)\big)\in h^{-n}C_0 .
+\end{equation}
+The ratio is recovered even when the class of $p_0$ in $L$ is zero. This point is essential for keeping track of linear relations among the determinants before passing to the quotient.
+
+In the basis $\df x_i$, the space $\HH$ is spanned over $F$ by the tensors $r(x)\odot r(y)$, where $r(x)=(r_i(x))_i$. Put
+\begin{equation}\label{eq:Bscalar}
+ B=\{b\in Q\mid b\HH\subseteq\HH\},\qquad
+ V=p_0^{-1}P,\qquad M=BV .
+\end{equation}
+The coordinates of $\HH$ belong to $K$, and $\HH$ contains the squares of the basis elements. It follows that $C_0\subseteq B\subseteq K$ and $\Frac B=K$. Thus $B$ can be computed inside $K$, and~\eqref{eq:ratS} determines $V$ there. The commutator formula for scalar matrices shows that $X(B)\subseteq B$ for $X\in\g$. Since $p_0\in P$, we have
+\begin{equation}\label{eq:Sbound}
+ B\subseteq M\subseteq h^{-n}B.
+\end{equation}
+Set $\DD=B\g\subseteq\Der_F(B)$. This module has rank $n$ and is closed under commutators.
+
+\subsection{Multiplication of symmetric tensors and inner derivations}
+
+We shall use the following lemma twice. It applies without any assumption of simplicity or perfectness on $L$.
+
+\begin{lem}\label{lem:transferS}
+Let $L\subseteq O/E1$ be as in Section~\ref{sec:tensor}, and let $P$ be the $F$-span of its actual Jacobian values. Put
+\[
+ \Gamma=\Span_F\{X\odot Y\mid X,Y\in\g\}\subseteq\Sym^2_Q(Q^n).
+\]
+Then $\Gamma$ is spanned over $F$ by $X\odot X$ with $X=D(f_1,\ldots,f_m)$. If $b\in Q$ satisfies $b\HH\subseteq\HH$, then $b\Gamma\subseteq\Gamma$. Moreover, for every $F$-subspace $W_0\subseteq Q$ such that
+\[
+ (XY+YX)f\in W_0\qquad(X,Y\in\g,\ \bar f\in L),
+\]
+we have $\g(bP)\subseteq W_0$.
+\end{lem}
+
+\begin{proof}
+For the first assertion it suffices to consider $X\odot Y$ for two basic inner derivations. Number their $2m$ arguments and take $U=\mathbb Q^{2m}$ with its standard basis. Map this basis to the differentials of the arguments, take the $m$th exterior power over $Q$, and use the determinant to identify $\bigwedge^m(Q^n)^*$ with $Q^n$. Denote the resulting map by
+\[
+ A\colon \bigwedge^m(Q\otimes_{\mathbb Q} U)\longrightarrow Q^n.
+\]
+In $\Sym^2(\bigwedge^m U)$ let $T$ be the rational span of the squares of decomposable vectors. The usual positive definite inner product on $U$ induces an orthogonal decomposition $T\oplus T^\perp$ over $\mathbb Q$. A tensor in $T^\perp$, viewed as a quadratic form on $\bigwedge^m U^*$, vanishes on all decomposable covectors. This remains true over $Q$ by the polynomial identity principle. For every $\ell\in(Q^n)^*$, the covector $\ell A$ is decomposable or zero, since it is the pullback of an $m$-form on an $(m+1)$-dimensional space. Thus $\Sym^2 A$ annihilates $T^\perp$, as is seen by evaluation on all $\ell\otimes\ell$. Applying $\Sym^2 A$ to the symmetric product of the two exterior basis vectors now expresses $X\odot Y$ as a rational linear combination of the required squares.
+
+For $X=D(f,C)$ apply the cofactor map for the list $C$ to both factors in an expression
+\[
+ b\,\df f\odot\df f=\sum_i\df u_i\odot\df v_i .
+\]
+This gives $b(X\odot X)=\sum_i D(u_i,C)\odot D(v_i,C)$, proving $b\Gamma\subseteq\Gamma$. Apply the map $H\mapsto 2\Div(H^\sharp\df f)$ to $b(X\odot Y)$. By~\eqref{eq:divH} and the assumption on $W_0$, we obtain
+\[
+ X(bYf)+Y(bXf)\in W_0 .
+\]
+Consequently, modulo $W_0$ the expression
+\[
+ D(A_1)\big(bD(A_2)f\big),\qquad |A_1|=|A_2|=m,
+\]
+changes sign on interchanging the two lists. It is alternating in $(A_2,f)$, hence also in $(A_1,f)$. These transpositions generate all permutations of the $2n-1$ arguments. Its full alternation vanishes already in $Q$. Indeed, on expanding the outer derivative, at least $2n-2>n$ arguments in each term enter only through their first differentials. Alternating in these positions gives zero in dimension $n$. Since the characteristic is zero, the original expression belongs to $W_0$. This proves the last assertion.
+\end{proof}
+
+\begin{prop}\label{prop:Sline}
+The ring $B$ in~\eqref{eq:Bscalar} is $\DD$-simple, $M$ is an invertible $B$-module and $\DD$ is a finitely generated projective $B$-module of rank $n$.
+\end{prop}
+
+\begin{proof}
+Return to simple $L$, and set $\widetilde M=BP=p_0M\subseteq Q$. In Lemma~\ref{lem:transferS} we may take $W_0=P$, since applying a basic inner derivation to a representative gives a determinant with class in $L$. Thus
+\begin{equation}\label{eq:transferS}
+ X(bP)\subseteq P\qquad(b\in B,\ X\in\g),
+ \qquad \g\widetilde M=P,
+\end{equation}
+where the equality follows from~\eqref{eq:Slift}.
+
+Let $J$ be a nonzero $\DD$-stable ideal of $B$. Then $JP$ is stable under $\g$, and $\g(JP)$ is a $\g$-submodule of $P$. If its image in $L$ were zero, then $[\g,\g](JP)=0$. By Lemma~\ref{lem:perfect}, this would give $\g(JP)=0$. Since $X_1,\ldots,X_n$ span all formal directions over $Q$, every element of $JP$ would be constant. Indeed, the common kernel of the partial derivatives in $Q$ is $E$, as one sees by embedding $Q$ into an iterated Laurent series field. For $0\ne b\in J$ this would imply $P\subseteq b^{-1}E$, contrary to the density of its $E$-span in $O$.
+
+By simplicity, $P=\g(JP)+(P\cap E)$. Applying $\g$ and using~\eqref{eq:Slift}, we get $P=\g(JP)\subseteq JP$, whence $JM=M$. By Lemma~\ref{lem:finite}, there are finitely many $p_i\in P$ with $P=\sum_i\g p_i+(P\cap E)$. Hence $P=\sum_i\g^2p_i$. Transporting the action to $M$ gives the operators
+\begin{equation}\label{eq:thetaS}
+ T_X f=Xf+\theta(X)f,\qquad \theta(X)=\frac{X(p_0)}{p_0}\in K.
+\end{equation}
+Here $X(p_0)\in P$, and the elements $p_i/p_0$ generate $M$ over $B$ after applying products of two such operators. By~\eqref{eq:Sbound}, Lemma~\ref{lem:bounded} applies with rank one. Lemma~\ref{lem:distribution} now gives the assertion about $\DD$.
+\end{proof}
+
+\subsection{The connection and the determinant isomorphism}
+
+The action of $\DD$ on $K$ determines its realization by formal vector fields over $Q$, since relations between the fields can be tested on the elements $a_j$ above. Thus $\theta$ in~\eqref{eq:thetaS} extends $B$-linearly to $\DD$. The operators $\nabla_X=T_X$ give a flat connection, since under multiplication by $p_0$ they become the action of the fields $X$ on $\widetilde M$. Moreover, if $X=D(z_1,\ldots,z_m)$, then
+\begin{equation}\label{eq:connectionS}
+ \theta(X)=\det\big(r(z_1),\ldots,r(z_m),r([x_1,\ldots,x_n])\big).
+\end{equation}
+Indeed, $p_0$ is a representative of $[x_1,\ldots,x_n]$ and~\eqref{eq:ratS} applies. Thus $\nabla$ is determined by $L$.
+
+Put $e=1\in M\subseteq K$. This is a basis of $K\otimes_B M$ and corresponds to $p_0$ in $\widetilde M$. Define a rational isomorphism by
+\begin{equation}\label{eq:recoverpi}
+ \alpha(e^{\otimes m})=X_1\wedge\cdots\wedge X_n.
+\end{equation}
+Since $\det(X_i t_j)=p_0^m$, the expression in~\eqref{eq:Sform} for $ef_1,\ldots,ef_n$ equals
+\[
+ e\,p_0^{-1}\Jac(p_0f_1,\ldots,p_0f_n).
+\]
+This identity takes place over $Q$ and does not require $p_0$ to belong to $K$.
+
+\begin{lem}\label{lem:moduleD}
+Under the identification $M\simeq\widetilde M$, we have
+\begin{equation}\label{eq:moduleD}
+ N:=B\df P=B\df\widetilde M=\widetilde M\otimes_B\DD^*.
+\end{equation}
+The map~\eqref{eq:recoverpi} restricts to an isomorphism $M^{\otimes m}\to\det\DD$ over $B$.
+\end{lem}
+
+\begin{proof}
+We restrict formal differentials to $\DD$. The restriction detects equalities since the $X_i$ span all directions over $Q$. For $p\in P$, $X\in\g$ and $a,b\in B$, formula~\eqref{eq:transferS} gives
+\begin{align*}
+ &\df X(abp)-a\df X(bp)-b\df X(ap)+ab\df X(p)\\
+ &\hspace{32mm}=p\big((Xb)\df a+(Xa)\df b\big)\in N .
+\end{align*}
+First take $a=b$ to obtain $p(Xb)\df b\in N$. Multiplying the general relation by $Xb$ gives $(Xb)^2p\df a\in N$. Hence the ideal $\{c\in B\mid cP\df B\subseteq N\}$ is nonzero. Both $N$ and $P\df B$ are stable under Lie derivatives by $\g$, so this ideal is $\DD$-stable and equals $B$. We obtain $B\df\widetilde M=N$ and $\widetilde M\df B\subseteq N$. Conversely, $\df p$ takes values in $\widetilde M$ on $\DD$, and $\df B$ generates $\DD^*$ by Lemma~\ref{lem:distribution}. This proves~\eqref{eq:moduleD}.
+
+In any local frame the covariant differentials of elements corresponding to $P$ therefore generate $M\otimes_B\DD^*$ locally. Contracting $m$ such differentials with~\eqref{eq:recoverpi} gives the symbol of a basic inner derivation with arguments in $P$. Hence all these contractions lie in $\DD$ and generate it. In local bases, write $\alpha$ as multiplication by a rational coefficient $c$. Contracting the basis covectors with $\alpha$ gives, up to signs, $c$ times the basis vectors of $\DD$. It follows first that $c$ is regular and then, by generation, that it is a unit. This proves the second assertion.
+\end{proof}
+
+The resulting bracket on $\widetilde M$ has derived algebra precisely $P$. Indeed, $P=[P,\ldots,P]\subseteq[\widetilde M,\ldots,\widetilde M]$. For the reverse inclusion let $Y$ be the cofactor field of $m$ elements of $\widetilde M$. By the lemma we can write $Y=\sum_i b_i Z_i$ with $b_i\in B$ and $Z_i\in\g$. In the formal fraction field all the fields $Y,Z_i$ are divergence-free. Hence $\sum_i Z_i(b_i)=0$ and
+\begin{equation}\label{eq:divsumS}
+ Yf=\sum_i Z_i(b_i f)\in P\qquad(f\in\widetilde M)
+\end{equation}
+by~\eqref{eq:transferS}. The horizontal sections of $\widetilde M$ are exactly its constant functions. Consequently the derived central quotient is $P/(P\cap E)\simeq L$.
+
+\subsection{Simplicity of the derived central quotient}
+
+We now start with arbitrary data $(B,\DD,M,\alpha,\nabla)$ of type $S$. Put $P=[M,\ldots,M]$. We do not assume that $P$ is perfect. Denote by $\g$ the span of the inner derivations on $M$ with $m$ arguments in $P$, identifying each such operator $\nabla_X$ with its symbol $X$. By Lemma~\ref{lem:jets}, $B\g=\DD$. In the formal realization at the zero prime, sections of $M$ are actual functions and $\nabla_X$ acts by the corresponding vector field. The image of $P$ spans a dense subspace of $O$ over $E$. Thus these fields act faithfully on $P/(P\cap M^\nabla)$.
+
+\begin{lem}\label{lem:fullH}
+For $N=M\otimes_B\DD^*$ we have
+\begin{equation}\label{eq:fullH}
+ \HH_P:=\Span_F\{\nabla p\odot\nabla q\mid p,q\in P\}
+                 =\Sym_B^2 N .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For $X\in\g$, $a\in B$ and $f,g\in M$ we have $\nabla_XM\subseteq P$ and
+\begin{align*}
+ &\sum_{i=0}^4(-1)^i\binom4i
+  \nabla\big(\nabla_X(a^i f)\big)\odot
+  \nabla\big(\nabla_X(a^{4-i}g)\big)\\
+ &\hspace{25mm}=24(Xa)^2(f\otimes\df a)\odot(g\otimes\df a)\in\HH_P .
+\end{align*}
+Indeed, for $a\ne0$ we can compute in the fraction field. The first factor has the form
+\[
+ a^i\nabla(\nabla_X f)+ia^{i-1}U_f
+       +i(i-1)a^{i-2}(Xa)f\otimes\df a,
+\]
+where $U_f$ is independent of $i$. Only the product of the last terms in the two expansions contributes to the fourth difference. Replacing $f$ by an arbitrary multiple shows that $\HH_P$ contains all $B$-multiples of the expression on the right.
+
+Choose $a_j\in B$ such that the differentials $\df a_j$ form a basis over $\Frac B$. For each $a=a_j$ and $a=a_j+a_k$ with $j\ne k$, choose $X\in\g$ with $Xa\ne0$. Since $M$ has rank one, polarization now shows that the $B$-submodules just obtained span the full symmetric square over $\Frac B$. The module $\Sym_B^2 N$ is finitely generated and projective, so clearing denominators gives a nonzero ideal
+\[
+ \{b\in B\mid b\Sym_B^2 N\subseteq\HH_P\}.
+\]
+The action of $X$ on $N$ is the tensor product action of $\nabla_X$ and $\mathcal L_X$. By flatness, $X\cdot\nabla p=\nabla(\nabla_X p)$. Hence the ideal is $\DD$-stable and equals $B$.
+\end{proof}
+
+In the formal realization at the zero prime, the image of $\HH_P$ is the space $\HH$ attached to $P/(P\cap M^\nabla)$. In fact the change of variables and the choice of the formal frame in Lemma~\ref{lem:jets} identify $\nabla p$ with the formal differential of the image of $p$. They are invertible over $Q$, and the Taylor map on $K=\Frac B$ is injective. In particular,
+\begin{equation}\label{eq:multiplierS}
+ \{b\in Q\mid b\HH_P\subseteq\HH_P\}=B
+\end{equation}
+under this identification. For the nontrivial inclusion, suppose that a scalar in $Q$ preserves $\HH_P$. Returning to a $K$-basis of $\Sym_K^2(K\otimes_B N)$ and comparing a nonzero coordinate of a tensor with the corresponding coordinate of its multiple shows that the scalar belongs to $K$. By~\eqref{eq:fullH}, it preserves a nonzero finitely generated projective module of constant rank. In local bases it therefore belongs to $B_{\mathfrak m}$ at every maximal ideal $\mathfrak m$, hence to $B$.
+
+\begin{prop}\label{prop:Ssimple}
+Every proper ideal of $P$ is contained in $P\cap M^\nabla$. Moreover, $P$ is perfect and $P/(P\cap M^\nabla)$ is simple.
+\end{prop}
+
+\begin{proof}
+Let $I$ be an ideal of $P$ containing a nonhorizontal element. The closure of the $E$-span of its image modulo constants is a nonzero closed ideal in the simple formal model, hence is the full model. Put
+\[
+ H_I=\Span_F\{\nabla i\odot\nabla p\mid i\in I,\ p\in P\}.
+\]
+This space is stable under $\g$. If all the arguments used to form~\eqref{eq:matU} lie in $I$, the resulting operator takes $\HH_P$ into $H_I$. Indeed, each of the fields in that formula takes $P$ into $I$, so its action on a symmetric product has at least one factor from $\nabla I$ in each term.
+
+Using just these operators, the argument of Proposition~\ref{prop:symbolS} gives a nonzero scalar matrix $b\id$ mapping $\HH_P$ into $H_I$. Here density modulo constants suffices, since the matrix entries use only positive-order derivatives of the inputs. More explicitly, the constant terms of products of these matrices span $M_d(E)$ over $E$, so a multilinear central polynomial has a nonzero evaluation on such products. By~\eqref{eq:multiplierS}, $b\in B$. Hence
+\[
+ \{a\in B\mid a\HH_P\subseteq H_I\}
+\]
+is a nonzero $\DD$-stable ideal. This proves $H_I=\HH_P$.
+
+For $f\in P$ write $\nabla f\odot\nabla f$ as a sum of the generators of $H_I$. Applying the cofactor map with fixed arguments $C$ from $P$ in both factors and using~\eqref{eq:divH}, we obtain $D(f,C)^2P\subseteq I$. Indeed, in each symmetrized composition one operator takes $P$ into $I$ and the other preserves $I$. By the first assertion of Lemma~\ref{lem:transferS} and~\eqref{eq:divH}, it follows that
+\[
+ (XY+YX)P\subseteq I\qquad(X,Y\in\g).
+\]
+Apply Lemma~\ref{lem:transferS} to the image of $P$ modulo constants, with $W_0=I$ viewed as a subspace of actual functions. The space of determinant values in that lemma is now $[P,\ldots,P]$. By~\eqref{eq:fullH}, every $b\in B$ preserves $\HH_P$. Thus
+\[
+ \g\big(B[P,\ldots,P]\big)\subseteq I .
+\]
+At every maximal ideal, the images of $P$ span arbitrary first jets after extending the residue field, by Lemma~\ref{lem:jets}. The determinants of their differentials therefore span the fiber of $M$. Since $M$ is finitely generated, $B[P,\ldots,P]=M$. Also $\g M=P$. Indeed, the cofactor field of any $m$ sections of $M$ belongs to $\DD=B\g$. Applying the divergence calculation in~\eqref{eq:divsumS} in the formal realization writes its value on any section as an element of $\g M$. We have proved that $P\subseteq I$.
+
+Finally, $[P,\ldots,P]$ is an ideal of $P$ containing a nonhorizontal element by density. Hence $P$ is perfect and the quotient by its horizontal sections is nonabelian and simple.
+\end{proof}
+
+\subsection{Recovery of the data}
+
+\begin{thm}\label{thm:S}
+The simple $F$-algebras admitting a dense realization in the Jacobian model are precisely the algebras of type $S$. The construction above recovers the data $(B,\DD,M,\alpha,\nabla)$ up to equivalence, and every isomorphism of the resulting $n$-Lie algebras is induced by an equivalence of data.
+\end{thm}
+
+\begin{proof}
+The construction from a simple $L$ and Proposition~\ref{prop:Ssimple} establish both directions of the first assertion. Start with data of type $S$ and realize them formally at the zero prime. Perfectness of $P$ identifies the space of actual determinant values in~\eqref{eq:Slift} with the original $P$. By~\eqref{eq:multiplierS}, the ring in~\eqref{eq:Bscalar} is the original $B$. Now $B\g=\DD$ and $BP=M$ by Lemma~\ref{lem:jets} and~\eqref{eq:jets}. In the rational frame $p_0$, the connection coefficient $\nabla_X p_0/p_0$ is precisely~\eqref{eq:thetaS}.
+
+To check the determinant isomorphism, take a rational frame $e_0$ of the original module and a basis of the derivations over $K$. Let $c$ be the coefficient of $\alpha(e_0^{\otimes m})$ in this basis. Choose lifts of the $x_j$ to $P$ and write the columns of their covariant differentials as $e_0A_{\cdot j}$. Then $p_0=\rho e_0$ with $\rho=c\det A$. The fields $X_i$ have coefficient matrix $c\operatorname{adj} A$, whose determinant is
+\[
+ c^n(\det A)^{n-1}=c\rho^m .
+\]
+This is just~\eqref{eq:recoverpi}, also when $p_0$ is horizontal.
+
+An isomorphism of the abstract algebras carries the kernel in Lemma~\ref{lem:kernelH}, the operators~\eqref{eq:matU} and the ring $C_0$ to their counterparts. It therefore induces a field isomorphism intertwining the actions on $K$. Choosing corresponding $x_j$ on the two sides, formulas~\eqref{eq:ratS} and~\eqref{eq:Bscalar} give the isomorphism of coefficient rings and the semilinear isomorphism of the modules in the corresponding frames. They preserve the connection and the determinant isomorphism by~\eqref{eq:connectionS} and~\eqref{eq:recoverpi}. The induced map on the quotient agrees with the given map on all bracket values by~\eqref{eq:ratS}, hence everywhere by perfectness.
+\end{proof}
+
+\section{Isomorphisms and the proof of the classification theorem}\label{sec:iso}
+
+\begin{prop}\label{prop:centroid}
+For each differential type the centroid of the resulting algebra $L$ is the field
+\[
+ B^\DD=\{b\in B\mid Xb=0\text{ for every }X\in\DD\}.
+\]
+The algebra $L$ is infinite-dimensional over this field.
+\end{prop}
+
+\begin{proof}
+Realize the data at the zero prime as in Lemma~\ref{lem:jets}. For $W$ and $\SW$, the operators in the centroid are multiplications by elements of $B$ commuting with the inner derivations. Equation~\eqref{eq:symbol-action} proves the formula. For $S$, Lemma~\ref{lem:delta} identifies each element of the centroid with multiplication by a constant $a\in E$ preserving the image modulo constants. Since $P$ is perfect by Proposition~\ref{prop:Ssimple}, inserting $a$ in one argument shows that $aP\subseteq P$ before passage to the quotient. The choice of a representative in that argument changes no determinant. Thus $a\HH_P\subseteq\HH_P$, so $a\in B$ by~\eqref{eq:multiplierS}. The Taylor image of an element of $B$ is constant precisely when it is killed by $\DD$. Conversely every such element defines an operator in the centroid by the bracket formula. A nonzero element of $B^\DD$ is a unit, since its principal ideal is stable.
+
+In each case the centroid acts by constants in the formal realization. If $L$ had finite dimension over the centroid, the $E$-span of its image would be finite-dimensional and hence closed. This contradicts density in the infinite-dimensional model.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Theorem~\ref{thm:odd} reduces the problem to the ordinary case. Proposition~\ref{prop:O} treats the algebras of finite dimension over the centroid. By Proposition~\ref{prop:densemodels}, every remaining algebra has a dense realization in one of the three formal models. Theorems~\ref{thm:W}, \ref{thm:SW} and~\ref{thm:S} give the data of the corresponding type and prove the converse assertions.
+
+It remains to separate the types and check isomorphisms. Proposition~\ref{prop:centroid} separates $O$ from all the differential types. In type $S$ we have $\mathcal R(L)=\Cent_F(L)$ by Lemma~\ref{lem:delta}. In types $W$ and $\SW$ we have $\mathcal R(L)=B$ and $B^\DD\ne B$ since $\DD$ has positive rank. In these two cases an isomorphism induces an isomorphism $\sigma$ of coefficient rings by conjugation. Its action on the modules is therefore $\sigma$-semilinear. Taking commutators with multiplication operators as in~\eqref{eq:symbol-action} carries the symbols to their transforms under $\sigma_*$. Their ranks $m$ and $1$ separate the two types, since $m\geq2$. In type $W$ the tensor $\alpha$ is recovered by~\eqref{eq:alphaW}, and in type $\SW$ it is the symbol map on $\det M$. Thus the isomorphism satisfies~\eqref{eq:equiv}. The corresponding assertion for $S$, including preservation of the connection, is proved in Theorem~\ref{thm:S}. Conversely every equivalence gives an isomorphism by the formulas of Section~\ref{sec:data}.
+\end{proof}
+
+\begin{cor}\label{cor:small}
+Let $L$ be an infinite-dimensional simple $n$-Lie superalgebra over $F$. If $\dim_F L<|F|$, then $L$ is of type $W$, $\SW$ or $S$, and $B^\DD=F$. In particular this holds for every countably infinite-dimensional simple complex $n$-Lie superalgebra.
+\end{cor}
+
+\begin{proof}
+The argument in the proof of Theorem~C with the elements $(a-\lambda)^{-1}$ gives $\Cent_F(L)=F$. Apply Theorem~A and Proposition~\ref{prop:centroid}.
+\end{proof}
+
+\begin{rem}
+The classification in Theorem~A also gives the same parametrization over an arbitrary field $F$ of characteristic zero. Indeed, Theorem~\ref{thm:odd} is valid over this field. In Proposition~\ref{prop:O} and Theorem~B one passes to an algebraically closed extension of the centroid before invoking either classification theorem. The local realizations allow extensions of residue fields. All the spaces and rings in the reconstruction are defined over the original field, and the polarizations and interpolations only require an infinite field of characteristic zero. The scalar extension in Theorem~C is still available. The assertion about taking $E=F$ there and the assertion of Corollary~\ref{cor:small} use algebraic closedness of $F$.
+\end{rem}
+
+\section{Examples and applications}\label{sec:examples}
+
+\subsection{Polynomial algebras and affine curves}
+
+Taking $B=F[t_1,\ldots,t_r]$, the coordinate derivations and free modules with the standard determinant isomorphisms, we obtain the polynomial versions of the three formal models. In type $S$ we use the trivial connection. In this case $P=B$ by integration and $L=B/F1$. By contrast, for $B=F[t_1^{\pm1},\ldots,t_n^{\pm1}]$ with the same partial derivatives and trivial connection, $P$ is the span of all monomials except $(t_1\cdots t_n)^{-1}$. Every other monomial can be integrated in some variable. A Jacobian is a divergence by cofactor expansion along one column, so the excluded monomial cannot occur.
+
+Let $X$ be a smooth irreducible affine curve over $F$, $B=F[X]$ and $\DD=\Der_F B$. Then $\DD$ is projective of rank one. If a nonzero stable ideal were contained in a maximal ideal, localize there and choose an element of the localized ideal of least valuation. A local parameter $t$ admits a local derivation taking $t$ to $1$, since $\df t$ generates the module of differentials at this smooth point. Differentiation lowers the positive valuation by one, a contradiction in characteristic zero. Thus $(B,\DD)$ is a differential pair. The module
+\[
+ M=B^{m-1}\oplus\DD,\qquad \det M\simeq\DD
+\]
+gives an algebra of type $\SW$. Its coefficient ring recovers the curve. In particular, nonisomorphic curves yield nonisomorphic $n$-Lie algebras.
+
+\subsection{Monomial algebras}
+
+Let $H\subseteq F^n$ be an additive subgroup spanning $F^n$. No discreteness or finite generation is assumed. For $s\in H$ and $\lambda\in F^n$, consider the space with basis $v_a$, $a\in H$, and bracket
+\begin{equation}\label{eq:monomial}
+ [v_{a_1},\ldots,v_{a_n}]
+   =\det(a_1+\lambda,\ldots,a_n+\lambda)\,
+                  v_{a_1+\cdots+a_n+s}.
+\end{equation}
+Denote the derived algebra modulo its center by $L(H,s,\lambda)$.
+
+\begin{cor}\label{cor:mono}
+The algebra $L(H,s,\lambda)$ is infinite-dimensional and central simple. A basis is indexed by
+\[
+ H\setminus\{s-n\lambda,-\lambda\},
+\]
+with the convention that the output in~\eqref{eq:monomial} is zero at an omitted index. Two such algebras $L(H,s,\lambda)$ and $L(H',s',\mu)$ are isomorphic over $F$ if and only if there are $A\in\mathrm{GL}_n(F)$ and $b\in H'$ such that
+\begin{equation}\label{eq:monoiso}
+ AH=H',\qquad A\lambda=\mu+b,\qquad As=s'+mb.
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Let $B=F[H]$, with basis $t^a$, and put $\delta_i(t^a)=a_i t^a$. Every finite subset of $H$ is contained in a finitely generated free abelian subgroup. Thus $B$ is a domain and $B^\times=F^\times t^H$, as is seen by considering a unit and its inverse together in a Laurent polynomial ring. The $\delta_i$ commute and form a basis of $\DD=\sum_i B\delta_i$ by the spanning hypothesis. On any given finite support, some $F$-linear combination of the $\delta_i$ has distinct eigenvalues. Interpolation therefore extracts a single nonzero monomial from a nonzero stable ideal. This proves differential simplicity, and $B^\DD=F$.
+
+Use the type $S$ data
+\[
+ M=Be,\qquad \alpha(e^{\otimes m})=t^s\delta_1\wedge\cdots\wedge\delta_n,
+ \qquad \nabla_{\delta_i}e=\lambda_i e .
+\]
+The connection is flat, and~\eqref{eq:Sform} gives~\eqref{eq:monomial} for $v_a=t^ae$. For a fixed output index $a$, replace the last column of the determinant by the sum of the columns. It becomes $a-s+n\lambda$. If this vector is nonzero, choose the first $n-1$ columns in $H+\lambda$ to complete it to a basis and put $a_n=a-s-\sum_{i<n}a_i$. This is possible because $H+\lambda$ spans $F^n$. If the sum is zero, all determinants with output index $a$ vanish. Horizontal sections are supported at $-\lambda$ if that index belongs to $H$. If the two exceptions coincide, the horizontal monomial is already absent from the derived space. The first assertions now follow from Theorem~A and Proposition~\ref{prop:centroid}.
+
+An arbitrary isomorphism induces a ring isomorphism $\sigma:B\to F[H']$ by Theorem~\ref{thm:S}. The description of units gives
+\[
+ \sigma(t^a)=\chi(a)t^{\varphi(a)}
+\]
+for a character $\chi:H\to F^\times$ and a group isomorphism $\varphi:H\to H'$. Write $\sigma_*\delta_i=\sum_j c_{ij}\delta'_j$. Evaluation on $\sigma(t^a)$ gives $a=(c_{ij})\varphi(a)$. Taking $n$ values of $\varphi(a)$ which form a basis shows that $(c_{ij})=A^{-1}$ for an invertible matrix over $F$ and that $\varphi(a)=Aa$. The semilinear isomorphism of modules sends $e$ to $ut^b e'$ for $u\in F^\times$, $b\in H'$. The connection and determinant conditions give
+\[
+ \lambda=A^{-1}(\mu+b),\qquad
+ u^m t^{mb+s'}=\chi(s)(\det A)^{-1}t^{As}.
+\]
+This proves necessity. Conversely, under~\eqref{eq:monoiso}, choose $\chi=1$ and $u^m=(\det A)^{-1}$. Then $v_a\mapsto u v'_{Aa+b}$ induces the desired isomorphism.
+\end{proof}
+
+\begin{cor}
+For the complex algebras $P(H,s)$ of Pozhidaev~\cite{Poz,COT}, with $s\ne0$, one has
+\[
+ P(H,s)\simeq P(H',s')
+ \quad\Longleftrightarrow\quad
+ AH=H',\ As=s'\quad\text{for some }A\in\mathrm{GL}_n(\C).
+\]
+For each $n\geq3$ there are exactly $2^{\aleph_0}$ isomorphism classes of countably infinite-dimensional simple complex $n$-Lie superalgebras.
+\end{cor}
+
+\begin{proof}
+The case $\lambda=\mu=0$ in Corollary~\ref{cor:mono} gives the first assertion, since $b=0$. For the second take $H=H'=\mathbb Z^n$ and $s=s'=0$. Again $b=0$, and the equivalence on parameters is precisely the action of the countable group $\mathrm{GL}_n(\mathbb Z)$ on $\C^n$. This gives the lower bound. A bracket on a countable basis is determined by countably many complex structure constants, which gives the upper bound.
+\end{proof}
+
+
+\subsection{The constructions of Cantarini and Kac}
+
+In this subsection a \emph{direct construction} means one of the three brackets in~\cite[Appendix~A]{CK} on the entire space $A$ or $A^m$, before taking a derived algebra or a central quotient. Here $A$ is commutative and associative and has no nonzero proper ideals stable under the specified Lie algebra of derivations. A unit is not assumed. For $S(A,\mathfrak d)$ and $W(A,\mathfrak d)$ one uses a basis of the $F$-Lie algebra $\mathfrak d$ of dimension $n$ and $m$, respectively, in the Jacobian and Wronskian determinants. For $\SW(A,D)$ one uses the column formula~\eqref{eq:SWform} up to the choice of sign of $D$, which does not change the family.
+
+\begin{lem}\label{lem:unit}
+If a direct construction is simple, then $A$ has a unit. In particular the full algebra $S(A,\mathfrak d)$ is never simple.
+\end{lem}
+
+\begin{proof}
+By Lemma~\ref{lem:finite} there are finitely many $u_j$ such that the full space is $\sum_j\g u_j$. Collect the components of the $u_j$ and their images under the finitely many derivations in the defining formulas in a finite set $T\subset A$. Each component of a bracket with $u_j$ as one entry is a sum of products of elements of $T$ with elements of $A$, so $A=AT$. Write the members of $T$ as a column $v$. Then $v=Cv$ for a matrix $C$ over $A$. In the unitization of $A$ we have $\det(I-C)=1-a$ for some $a\in A$. The adjugate identity gives $(1-a)v=0$, so $a$ acts as the identity on $AT=A$. In type $S$ this unit is a nonzero central element.
+\end{proof}
+
+\begin{cor}\label{cor:direct}
+The isomorphism classes in Theorem~A admitting a direct construction are exactly the following.
+\begin{enumerate}
+\item In type $W$, $M$ has a basis $e$ and $\DD$ has a $B$-basis $D_1,\ldots,D_m$ whose $F$-span is closed under commutators, such that
+$\alpha(e^{\otimes m})=D_1\wedge\cdots\wedge D_m$.
+\item In type $\SW$, $M$ is free.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+By Lemma~\ref{lem:unit} the coefficient ring is unital. A differentially simple unital commutative algebra of characteristic zero is a domain. Indeed, the nilradical is stable under derivations, as follows by differentiating $a^k=0$ a total of $k$ times. Thus the ring is reduced. Its localization at a minimal prime is a field, and the kernel of localization is that prime. Since derivations extend to the localization, this kernel is stable and must vanish.
+
+For $W$ the given derivations are independent over the fraction field, since the Wronskian bracket is nonzero. Hence $B=A$, $\DD=A\mathfrak d$ and $M=A$ give the first set of data. For $\SW$ take $M=A^m$ and the given derivation up to sign. Uniqueness in Theorem~A proves necessity. Conversely, the indicated bases in type $W$ give a direct construction. In type $\SW$ take a basis of $M$ and use its exterior product under $\alpha$ as generator of $\DD$, with the sign required by the bracket convention.
+\end{proof}
+
+\begin{prop}\label{prop:polynomial}
+The polynomial Jacobian algebra $F[t_1,\ldots,t_n]/F1$ is simple and does not admit a direct construction.
+\end{prop}
+
+\begin{proof}
+This assertion also has a proof independent of Theorems~A--C. The bracket satisfies the fundamental identity by~\eqref{eq:divjac}. Every partial derivative is inner, so a nonzero ideal contains a nonzero linear form modulo constants by differentiating a polynomial of degree $d$ suitably $d-1$ times. Complete this linear form to a system of linear coordinates. Fixing the first $n-1$ of them gives a nonzero multiple of the remaining partial derivative, which is surjective. This proves simplicity.
+
+The coordinate calculation in the proof of Lemma~\ref{lem:delta} applies directly to the polynomial quotient and gives only scalar $1/n$-derivations. In a direct construction the coefficient ring would be unital by Lemma~\ref{lem:unit}. Type $S$ has already been excluded, and in the other two constructions multiplication by every element of the infinite-dimensional coefficient algebra is a $1/n$-derivation, by the row and cofactor identities in~\eqref{eq:Wform} and~\eqref{eq:SWform}. These multiplication operators give a faithful copy of the coefficient algebra, a contradiction.
+\end{proof}
+
+The example in Proposition~\ref{prop:polynomial} is itself a derived central quotient of a Jacobian algebra. Thus its distinction from the direct constructions concerns the question in~\cite[Appendix~A]{CK}. Question~8.4 of~\cite{COT} explicitly allows finitely many passages to derived algebras and central quotients.
+
+\section*{Declaration on the use of generative AI}
+The authors used ChatGPT (OpenAI) to search the literature, explore proof strategies, develop and check mathematical arguments, write and run code for computations with examples and identities, and draft and revise the manuscript. The authors take full responsibility for the content of this paper.
+
+\begin{thebibliography}{999}
+
+\bibitem{CCOT}
+L. M. Camacho, X. Cao, B. A. Omirov and Y. Tan,
+\textit{Embeddings of simple $n$-Lie algebras into derived central quotients of Cantarini--Kac algebras of type $S$},
+\href{https://arxiv.org/abs/2612.03345}{arXiv:2612.03345} [math.RA], 2026.
+
+\bibitem{CK}
+N. Cantarini and V. G. Kac,
+\textit{Classification of simple linearly compact $n$-Lie superalgebras},
+\href{https://doi.org/10.1007/s00220-010-1049-0}{Comm. Math. Phys. \textbf{298} (2010), no. 3, 833--853}.
+
+\bibitem{COT}
+X. Cao, B. A. Omirov and Y. Tan,
+\textit{The Pozhidaev and Cantarini--Kac constructions of simple $n$-Lie algebras: distinctions and realizations},
+\href{https://arxiv.org/abs/2609.07569}{arXiv:2609.07569} [math.RA], 2026.
+
+\bibitem{Filippov}
+V. T. Filippov,
+\textit{$n$-Lie algebras},
+Siberian Math. J. \textbf{26} (1985), no. 6, 879--891.
+
+\bibitem{Form}
+E. Formanek,
+\textit{Central polynomials for matrix rings},
+\href{https://doi.org/10.1016/0021-8693(72)90050-6}{J. Algebra \textbf{23} (1972), 129--132}.
+
+\bibitem{HC}
+Z. Hao and L. Chen,
+\textit{Simple $n$-Lie superalgebras in characteristic zero},
+preprint, December 2026,
+\href{https://github.com/HaozeyuLinus/Simple-n-Lie-Superalgebras-in-Characteristic-Zero/releases/tag/v1}{version~1, GitHub}.
+
+\bibitem{Jacobson}
+N. Jacobson,
+\textit{Structure theory of simple rings without finiteness assumptions},
+Trans. Amer. Math. Soc. \textbf{57} (1945), no. 2, 228--245.
+
+\bibitem{Ling}
+W. X. Ling,
+\textit{On the structure of $n$-Lie algebras},
+Ph.D. thesis, Universit\"at-Ge\-samt\-hoch\-schule Siegen, Siegen, 1993.
+
+\bibitem{Poz}
+A. P. Pozhidaev,
+\textit{Two classes of central simple $n$-Lie algebras},
+Siberian Math. J. \textbf{40} (1999), no. 6, 1112--1118.
+
+
+\end{thebibliography}
+
+\end{document}
