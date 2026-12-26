@@ -3,7 +3,7 @@
 **Zeyu Hao and Liangyun Chen**  
 Preprint v1 · December 2026 · 38 pages
 
-[Read the paper (PDF)](Classification_of_Infinite_Dimensional_Simple_n_Lie_Superalgebras.pdf) · [LaTeX source](Classification_of_Infinite_Dimensional_Simple_n_Lie_Superalgebras.tex) · [Download version 1](https://github.com/HaozeyuLinus/Classification-of-Infinite-Dimensional-Simple-n-Lie-Superalgebras/releases/tag/v1)
+[Download PDF](https://github.com/HaozeyuLinus/Classification-of-Infinite-Dimensional-Simple-n-Lie-Superalgebras/releases/download/v1/Classification_of_Infinite_Dimensional_Simple_n_Lie_Superalgebras.pdf) · [Download LaTeX source](https://github.com/HaozeyuLinus/Classification-of-Infinite-Dimensional-Simple-n-Lie-Superalgebras/releases/download/v1/Classification_of_Infinite_Dimensional_Simple_n_Lie_Superalgebras.tex) · [Browse the source](Classification_of_Infinite_Dimensional_Simple_n_Lie_Superalgebras.tex) · [Release notes](https://github.com/HaozeyuLinus/Classification-of-Infinite-Dimensional-Simple-n-Lie-Superalgebras/releases/tag/v1)
 
 ## Main results
 
